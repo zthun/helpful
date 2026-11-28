@@ -1,20 +1,21 @@
-# Description
+# Helpful
 
-In every project I've ever worked on, I've needed some kind of shared repository
-of code that I reuse over and over again. For JavaScript,
-[lodash](https://lodash.com/) solves this problem for most people.
-
-Lodash does not provide everything and anything. Thus, I created helpful, a
-series of packages that add lots of reusable functions, classes, shapes, and
-hooks that get used across projects.
+Helpful is a collection of reusable JavaScript and TypeScript libraries for code
+that otherwise gets repeated across projects. The packages cover common
+utilities, data querying, React hooks, reflection, validation, and brand
+fixtures.
 
 ## Packages
 
-| Name                                                                 | For                                                                                    |
-| -------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| [@zthun/helpful-brands](./packages/helpful-brands/README.md)         | A library of decent static data for testing                                            |
-| [@zthun/helpful-fn](./packages/helpful-fn/README.md)                 | A collection of helpful functions and classes. This is stuff you don't find in lodash. |
-| [@zthun/helpful-query](./packages/helpful-query/README.md)           | Implements the source pattern.                                                         |
-| [@zthun/helpful-react](./packages/helpful-react/README.md)           | Useful react hooks, services, and context.                                             |
-| [@zthun/helpful-reflection](./packages/helpful-reflection/README.md) | Decorators for TypeScript classes.                                                     |
-| [@zthun/helpful-validation](./packages/helpful-validation/README.md) | Extensions to the class-validator library that adds some useful decorators.            |
+| Package                                                                | Description                                                                              |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| [`@zthun/helpful-brands`](./packages/helpful-brands/README.md)         | Brand fixtures, a builder, and an in-memory data source for demos and tests.             |
+| [`@zthun/helpful-fn`](./packages/helpful-fn/README.md)                 | General-purpose utilities for dates, strings, data shapes, and asynchronous work.        |
+| [`@zthun/helpful-query`](./packages/helpful-query/README.md)           | Data source contracts and tools for filtering, sorting, searching, and pagination.       |
+| [`@zthun/helpful-react`](./packages/helpful-react/README.md)           | React hooks and browser services for state, keyboard interactions, and file selection.   |
+| [`@zthun/helpful-reflection`](./packages/helpful-reflection/README.md) | Decorators for attaching and reading named tags on classes and members.                  |
+| [`@zthun/helpful-validation`](./packages/helpful-validation/README.md) | Additional class-validator decorators for whitespace, data URIs, and related properties. |
+
+## License
+
+Licensed under the [MIT License](./LICENSE).
