@@ -6,10 +6,10 @@ Describe cookies and construct cookie data with a fluent builder.
 
 ## Exports
 
-| Export           | Description                                                                                                                        |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `IZCookie`       | Interface with required `name` and `value`, plus optional `domain`, `expires`, `secure`, `httpOnly`, and `sameSite` fields.        |
-| `ZCookieBuilder` | Builder with `name`, `value`, `domain`, `expires`, `secure`, `httpOnly`, and `sameSite` setters. `build()` returns a shallow copy. |
+| Export                           | Kind      | Description                                                                                                                        |
+| -------------------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| [`IZCookie`](./cookie.mts)       | Interface | Interface with required `name` and `value`, plus optional `domain`, `expires`, `secure`, `httpOnly`, and `sameSite` fields.        |
+| [`ZCookieBuilder`](./cookie.mts) | Class     | Builder with `name`, `value`, `domain`, `expires`, `secure`, `httpOnly`, and `sameSite` setters. `build()` returns a shallow copy. |
 
 `expires` accepts a date, a string, or undefined. Dates are converted with
 `toJSON()`; strings are retained. `immortal()` clears the expiration and

@@ -7,11 +7,11 @@ are TypeScript types.
 
 ## Exports
 
-| Export              | Description                                        |
-| ------------------- | -------------------------------------------------- |
-| `ZSupplier<T>`      | A zero-argument function returning `T`: `() => T`. |
-| `ZSupplierAsync<T>` | A zero-argument function returning `Promise<T>`.   |
-| `ZSupplierMaybe<T>` | Either a value of type `T` or a `ZSupplier<T>`.    |
+| Export                                | Kind       | Description                                        |
+| ------------------------------------- | ---------- | -------------------------------------------------- |
+| [`ZSupplier<T>`](./supplier.mts)      | Type alias | A zero-argument function returning `T`: `() => T`. |
+| [`ZSupplierAsync<T>`](./supplier.mts) | Type alias | A zero-argument function returning `Promise<T>`.   |
+| [`ZSupplierMaybe<T>`](./supplier.mts) | Type alias | Either a value of type `T` or a `ZSupplier<T>`.    |
 
 ## Usage
 

@@ -6,9 +6,9 @@ Calculate how many buckets or pages are needed for a number of items.
 
 ## Exports
 
-| Export         | Description                                                                                                                                                                                                                                                                                                                                |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `countBuckets` | `countBuckets(weight, items, min = 0, max = Infinity)` rounds the number of required buckets up and bounds it by the minimum and maximum. Negative weight and item counts are treated as zero. Zero items returns `min`; `NaN` in either input returns `NaN`. Infinite capacity needs one bucket for nonzero items, subject to the bounds. |
+| Export                                | Kind     | Description                                                                                                                                                                                                                                                                                                                                |
+| ------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [`countBuckets`](./count-buckets.mts) | Function | `countBuckets(weight, items, min = 0, max = Infinity)` rounds the number of required buckets up and bounds it by the minimum and maximum. Negative weight and item counts are treated as zero. Zero items returns `min`; `NaN` in either input returns `NaN`. Infinite capacity needs one bucket for nonzero items, subject to the bounds. |
 
 ## Usage
 

@@ -6,9 +6,9 @@ Access the global object without referring to DOM-specific globals.
 
 ## Exports
 
-| Export    | Description                                                                             |
-| --------- | --------------------------------------------------------------------------------------- |
-| `$global` | Alias of `globalThis`, usable in browsers and Node.js. This is a value, not a function. |
+| Export                    | Kind     | Description                                                                             |
+| ------------------------- | -------- | --------------------------------------------------------------------------------------- |
+| [`$global`](./global.mts) | Constant | Alias of `globalThis`, usable in browsers and Node.js. This is a value, not a function. |
 
 ## Usage
 

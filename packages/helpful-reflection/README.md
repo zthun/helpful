@@ -12,6 +12,9 @@ npm install @zthun/helpful-reflection
 yarn add @zthun/helpful-reflection
 ```
 
+Enable `experimentalDecorators` in TypeScript to use the legacy decorator syntax
+shown below.
+
 ## Features
 
 Import the public exports in these guides from `@zthun/helpful-reflection`. Use
@@ -20,3 +23,14 @@ Import the public exports in these guides from `@zthun/helpful-reflection`. Use
 | Feature                    | Description                                                        |
 | -------------------------- | ------------------------------------------------------------------ |
 | [tag](./src/tag/README.md) | Attach named tags to classes or members and query them at runtime. |
+
+## Usage
+
+```ts
+import { isTagged, ZTag } from "@zthun/helpful-reflection";
+
+@ZTag("entity")
+class User {}
+
+isTagged("entity", User); // true
+```

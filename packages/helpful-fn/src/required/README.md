@@ -6,12 +6,12 @@ Require nested properties or selected keys at the TypeScript type level.
 
 ## Exports
 
-| Export                | Description                                                                                                    |
-| --------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `ZRequiredDeep<T>`    | Recursively applies `Required` so nested properties are required as well.                                      |
-| `ZRequiredPick<T, P>` | Intersects `T` with `Required<Pick<T, P>>`, requiring the selected keys while preserving the other properties. |
-| `RequiredDeep<T>`     | Deprecated alias of `ZRequiredDeep<T>`.                                                                        |
-| `RequiredPick<T, P>`  | Deprecated alias of `ZRequiredPick<T, P>`.                                                                     |
+| Export                                       | Kind       | Description                                                                                                    |
+| -------------------------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------- |
+| [`ZRequiredDeep<T>`](./required-deep.mts)    | Type alias | Recursively applies `Required` so nested properties are required as well.                                      |
+| [`ZRequiredPick<T, P>`](./required-pick.mts) | Type alias | Intersects `T` with `Required<Pick<T, P>>`, requiring the selected keys while preserving the other properties. |
+| [`RequiredDeep<T>`](./required-deep.mts)     | Type alias | Deprecated alias of `ZRequiredDeep<T>`.                                                                        |
+| [`RequiredPick<T, P>`](./required-pick.mts)  | Type alias | Deprecated alias of `ZRequiredPick<T, P>`.                                                                     |
 
 ## Usage
 

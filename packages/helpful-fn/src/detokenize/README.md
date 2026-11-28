@@ -6,9 +6,9 @@ Replace interpolation tokens in text using a dictionary.
 
 ## Exports
 
-| Export       | Description                                                                                                                                                                                                                   |
-| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `detokenize` | `detokenize(tokenized, tokens)` replaces `${name}` tokens with dictionary values. Missing keys leave tokens intact; explicit null or undefined values remove the token. Null or undefined input text returns an empty string. |
+| Export                           | Kind     | Description                                                                                                                                                                                                                   |
+| -------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`detokenize`](./detokenize.mts) | Function | `detokenize(tokenized, tokens)` replaces `${name}` tokens with dictionary values. Missing keys leave tokens intact; explicit null or undefined values remove the token. Null or undefined input text returns an empty string. |
 
 ## Usage
 

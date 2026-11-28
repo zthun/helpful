@@ -6,10 +6,10 @@ Express nullability in TypeScript types.
 
 ## Exports
 
-| Export         | Description                        |
-| -------------- | ---------------------------------- |
-| `ZNullable<T>` | Union of `T` and null.             |
-| `ZOptional<T>` | Union of `T`, null, and undefined. |
+| Export                           | Kind       | Description                        |
+| -------------------------------- | ---------- | ---------------------------------- |
+| [`ZNullable<T>`](./optional.mts) | Type alias | Union of `T` and null.             |
+| [`ZOptional<T>`](./optional.mts) | Type alias | Union of `T`, null, and undefined. |
 
 ## Usage
 

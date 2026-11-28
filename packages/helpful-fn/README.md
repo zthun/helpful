@@ -57,3 +57,12 @@ Type-only exports can be imported with `import type`.
 | [sleep](./src/sleep/README.md)                 | Wait asynchronously using a timer.                                                                  |
 | [tag](./src/tag/README.md)                     | Tag template literals with language names for editor syntax highlighting.                           |
 | [try](./src/try/README.md)                     | Return fallbacks when operations throw, promises reject, or JSON input cannot be parsed.            |
+
+## Usage
+
+```ts
+import { firstDefined, joinDefined } from "@zthun/helpful-fn";
+
+const city = firstDefined("Unknown", undefined, "Chicago");
+joinDefined(", ", city, null, "Illinois"); // "Chicago, Illinois"
+```

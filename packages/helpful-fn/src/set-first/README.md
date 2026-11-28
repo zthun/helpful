@@ -6,9 +6,9 @@ Adapt an array of values to a setter that accepts one value.
 
 ## Exports
 
-| Export     | Description                                                                                                                                                                                                                      |
-| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `setFirst` | `setFirst(setValue, fallback, values)` calls the setter with the first array item, or the fallback when the array is empty, null, or undefined. A first item that is itself undefined is still passed through. Returns no value. |
+| Export                        | Kind     | Description                                                                                                                                                                                                                      |
+| ----------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`setFirst`](./set-first.mts) | Function | `setFirst(setValue, fallback, values)` calls the setter with the first array item, or the fallback when the array is empty, null, or undefined. A first item that is itself undefined is still passed through. Returns no value. |
 
 ## Usage
 

@@ -6,9 +6,9 @@ Represent horizontal and vertical layout directions.
 
 ## Exports
 
-| Export         | Description                                                        |
-| -------------- | ------------------------------------------------------------------ |
-| `ZOrientation` | Enum with `Horizontal = "horizontal"` and `Vertical = "vertical"`. |
+| Export                              | Kind | Description                                                        |
+| ----------------------------------- | ---- | ------------------------------------------------------------------ |
+| [`ZOrientation`](./orientation.mts) | Enum | Enum with `Horizontal = "horizontal"` and `Vertical = "vertical"`. |
 
 ## Usage
 

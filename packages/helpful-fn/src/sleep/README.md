@@ -6,9 +6,9 @@ Wait asynchronously using a timer.
 
 ## Exports
 
-| Export  | Description                                                                                                                                                                                   |
-| ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `sleep` | `sleep(ms = 0)` returns a promise resolving to undefined after the timer fires. `sleep(ms, value)` resolves with the supplied value instead. Uses `setTimeout` and does not block the thread. |
+| Export                 | Kind     | Description                                                                                                                                                                                   |
+| ---------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`sleep`](./sleep.mts) | Function | `sleep(ms = 0)` returns a promise resolving to undefined after the timer fires. `sleep(ms, value)` resolves with the supplied value instead. Uses `setTimeout` and does not block the thread. |
 
 ## Usage
 

@@ -7,10 +7,10 @@ modify runtime objects.
 
 ## Exports
 
-| Export               | Description                                                                                  |
-| -------------------- | -------------------------------------------------------------------------------------------- |
-| `ZMutable<T>`        | Removes readonly modifiers from every top-level property of `T`.                             |
-| `ZMutableKeys<T, K>` | Removes readonly modifiers only from the selected keys `K`, preserving the other properties. |
+| Export                                | Kind       | Description                                                                                  |
+| ------------------------------------- | ---------- | -------------------------------------------------------------------------------------------- |
+| [`ZMutable<T>`](./mutable.mts)        | Type alias | Removes readonly modifiers from every top-level property of `T`.                             |
+| [`ZMutableKeys<T, K>`](./mutable.mts) | Type alias | Removes readonly modifiers only from the selected keys `K`, preserving the other properties. |
 
 ## Usage
 

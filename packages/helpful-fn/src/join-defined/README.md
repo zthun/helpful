@@ -7,15 +7,15 @@ excluded items.
 
 ## Exports
 
-| Export                      | Description                                                                                                                                                                                                            |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `JoinListInputParameter<T>` | A value, a `[value, include]` tuple, null, or undefined.                                                                                                                                                               |
-| `joinDefined`               | `joinDefined(delimiter, ...items)` excludes null and undefined and includes tuple values only when their condition is truthy. Other values, including zero and false, are joined using normal array string conversion. |
-| `spaceJoinDefined`          | Calls `joinDefined` with a space delimiter.                                                                                                                                                                            |
-| `cssJoinDefined`            | Alias of `spaceJoinDefined`, useful for conditional CSS class names.                                                                                                                                                   |
-| `commaJoinDefined`          | Calls `joinDefined` with a comma delimiter, without an added space.                                                                                                                                                    |
-| `semiColonJoinDefined`      | Calls `joinDefined` with a semicolon delimiter.                                                                                                                                                                        |
-| `pipeJoinDefined`           | Calls `joinDefined` with a pipe delimiter.                                                                                                                                                                             |
+| Export                                            | Kind       | Description                                                                                                                                                                                                            |
+| ------------------------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`JoinListInputParameter<T>`](./join-defined.mts) | Type alias | A value, a `[value, include]` tuple, null, or undefined.                                                                                                                                                               |
+| [`joinDefined`](./join-defined.mts)               | Function   | `joinDefined(delimiter, ...items)` excludes null and undefined and includes tuple values only when their condition is truthy. Other values, including zero and false, are joined using normal array string conversion. |
+| [`spaceJoinDefined`](./join-defined.mts)          | Function   | Calls `joinDefined` with a space delimiter.                                                                                                                                                                            |
+| [`cssJoinDefined`](./join-defined.mts)            | Function   | Alias of `spaceJoinDefined`, useful for conditional CSS class names.                                                                                                                                                   |
+| [`commaJoinDefined`](./join-defined.mts)          | Function   | Calls `joinDefined` with a comma delimiter, without an added space.                                                                                                                                                    |
+| [`semiColonJoinDefined`](./join-defined.mts)      | Function   | Calls `joinDefined` with a semicolon delimiter.                                                                                                                                                                        |
+| [`pipeJoinDefined`](./join-defined.mts)           | Function   | Calls `joinDefined` with a pipe delimiter.                                                                                                                                                                             |
 
 ## Usage
 

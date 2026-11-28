@@ -6,12 +6,12 @@ Create keyboard activation handlers for focusable elements.
 
 ## Exports
 
-| Export                      | Description                                                                                                                                             |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `IZKeyboardInteraction<T>`  | Interface with optional `tabIndex` and `onKey` callback. Attach `onKey` to `onKeyDown` or `onKeyUp`.                                                    |
-| `DefaultActivateCodes`      | Default event codes: `Enter` and `Space`.                                                                                                               |
-| `createKeyboardActivate<T>` | `createKeyboardActivate(handler?, codes?)` returns a handler that forwards only matching `event.code` values, or undefined when no handler is supplied. |
-| `useKeyboardActivate<T>`    | Memoizes the keyboard handler and returns `{ onKey, tabIndex }`. The tab index is zero when a handler exists and undefined otherwise.                   |
+| Export                                                     | Kind      | Description                                                                                                                                             |
+| ---------------------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`IZKeyboardInteraction<T>`](./use-keyboard-activate.mts)  | Interface | Interface with optional `tabIndex` and `onKey` callback. Attach `onKey` to `onKeyDown` or `onKeyUp`.                                                    |
+| [`DefaultActivateCodes`](./use-keyboard-activate.mts)      | Constant  | Default event codes: `Enter` and `Space`.                                                                                                               |
+| [`createKeyboardActivate<T>`](./use-keyboard-activate.mts) | Function  | `createKeyboardActivate(handler?, codes?)` returns a handler that forwards only matching `event.code` values, or undefined when no handler is supplied. |
+| [`useKeyboardActivate<T>`](./use-keyboard-activate.mts)    | Function  | Memoizes the keyboard handler and returns `{ onKey, tabIndex }`. The tab index is zero when a handler exists and undefined otherwise.                   |
 
 Matching uses `event.code`, not `event.key`. The handler does not prevent
 default browser actions or stop propagation; add that behavior to your callback

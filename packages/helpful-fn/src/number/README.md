@@ -6,9 +6,9 @@ Describe numeric values and values that may be converted to numbers.
 
 ## Exports
 
-| Export        | Description                                                                                                                     |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| `ZNumberLike` | Type alias for `number \| string \| bigint`. This type does not validate whether a string is numeric or perform any conversion. |
+| Export                             | Kind       | Description                                                                                                                     |
+| ---------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| [`ZNumberLike`](./number-like.mts) | Type alias | Type alias for `number \| string \| bigint`. This type does not validate whether a string is numeric or perform any conversion. |
 
 ## Usage
 

@@ -6,9 +6,9 @@ Collect failed claims and throw an error after checking them all.
 
 ## Exports
 
-| Export    | Description                                                                                                                                                                                                                                                           |
-| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ZAssert` | Start with `ZAssert.claim(condition, message)`, chain additional `claim` calls, and finish with `assert(errorFactory)`. The factory receives a single message for one failure or an array of messages for multiple failures. No error is thrown when all claims pass. |
+| Export                    | Kind  | Description                                                                                                                                                                                                                                                           |
+| ------------------------- | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`ZAssert`](./assert.mts) | Class | Start with `ZAssert.claim(condition, message)`, chain additional `claim` calls, and finish with `assert(errorFactory)`. The factory receives a single message for one failure or an array of messages for multiple failures. No error is thrown when all claims pass. |
 
 ## Usage
 

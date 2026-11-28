@@ -6,11 +6,11 @@ Check enum values and associate them with display metadata.
 
 ## Exports
 
-| Export                    | Description                                                                                                                                                                                            |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `isEnum`                  | `isEnum(enumeration, candidate)` is a type guard that checks whether a non-null string or number appears in `Object.values(enumeration)`. Numeric enums include reverse-mapping names in those values. |
-| `IZEnumInfo<TEnum>`       | Metadata interface with a required `value` and optional `name`, `avatar`, and `description`.                                                                                                           |
-| `ZEnumInfoBuilder<TEnum>` | Starts with a string or number value, provides fluent `name`, `avatar`, and `description` setters, and returns a shallow copy through `build()`.                                                       |
+| Export                                       | Kind      | Description                                                                                                                                                                                            |
+| -------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [`isEnum`](./is-enum.mts)                    | Function  | `isEnum(enumeration, candidate)` is a type guard that checks whether a non-null string or number appears in `Object.values(enumeration)`. Numeric enums include reverse-mapping names in those values. |
+| [`IZEnumInfo<TEnum>`](./enum-info.mts)       | Interface | Metadata interface with a required `value` and optional `name`, `avatar`, and `description`.                                                                                                           |
+| [`ZEnumInfoBuilder<TEnum>`](./enum-info.mts) | Class     | Starts with a string or number value, provides fluent `name`, `avatar`, and `description` setters, and returns a shallow copy through `build()`.                                                       |
 
 ## Usage
 

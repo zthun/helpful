@@ -10,6 +10,9 @@ npm install @zthun/helpful-react
 yarn add @zthun/helpful-react
 ```
 
+Requires React 19 and React DOM 19. RxJS 7 is an optional peer dependency. The
+file-picker service uses browser DOM APIs.
+
 ## Features
 
 Import the public exports in these guides from `@zthun/helpful-react`. Use
@@ -27,3 +30,20 @@ Call hooks from React components or custom hooks.
 | [sync-state](./src/sync-state/README.md)               | Keep editable local state synchronized with changes to an initial value.       |
 | [view-state](./src/view-state/README.md)               | Load a page and its item count independently from a helpful-query data source. |
 | [window](./src/window/README.md)                       | Access the global object through an overridable React context.                 |
+
+## Usage
+
+```tsx
+import { useSyncState } from "@zthun/helpful-react";
+
+export function NameInput({ initialName }: { initialName: string }) {
+  const [name, setName] = useSyncState(initialName);
+  return (
+    <input
+      aria-label="Name"
+      value={name}
+      onChange={(event) => setName(event.target.value)}
+    />
+  );
+}
+```

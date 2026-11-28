@@ -6,14 +6,14 @@ Tag template literals with language names for editor syntax highlighting.
 
 ## Exports
 
-| Export              | Description                                                                                          |
-| ------------------- | ---------------------------------------------------------------------------------------------------- |
-| `tag`               | Template tag that combines literal segments and expressions into a string using `String` conversion. |
-| `html`, `css`       | Aliases of `tag` for HTML and CSS template literals.                                                 |
-| `js`, `javascript`  | Aliases of `tag` for JavaScript template literals.                                                   |
-| `md`, `markdown`    | Aliases of `tag` for Markdown template literals.                                                     |
-| `ts`, `typescript`  | Aliases of `tag` for TypeScript template literals.                                                   |
-| `sh`, `bash`, `zsh` | Aliases of `tag` for shell template literals.                                                        |
+| Export                                                     | Kind     | Description                                                                                          |
+| ---------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------- |
+| [`tag`](./tag.mts)                                         | Function | Template tag that combines literal segments and expressions into a string using `String` conversion. |
+| [`html`](./tag.mts), [`css`](./tag.mts)                    | Function | Aliases of `tag` for HTML and CSS template literals.                                                 |
+| [`js`](./tag.mts), [`javascript`](./tag.mts)               | Function | Aliases of `tag` for JavaScript template literals.                                                   |
+| [`md`](./tag.mts), [`markdown`](./tag.mts)                 | Function | Aliases of `tag` for Markdown template literals.                                                     |
+| [`ts`](./tag.mts), [`typescript`](./tag.mts)               | Function | Aliases of `tag` for TypeScript template literals.                                                   |
+| [`sh`](./tag.mts), [`bash`](./tag.mts), [`zsh`](./tag.mts) | Function | Aliases of `tag` for shell template literals.                                                        |
 
 Language aliases behave identically at runtime. Editor highlighting depends on
 the installed editor extensions. Expressions are interpolated directly; the HTML

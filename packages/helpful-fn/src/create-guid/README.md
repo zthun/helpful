@@ -1,4 +1,4 @@
-# Create Guid
+# Create GUID
 
 [Back to Helpful Functions](../../README.md)
 
@@ -6,9 +6,9 @@ Generate random UUID strings.
 
 ## Exports
 
-| Export       | Description                                                                                             |
-| ------------ | ------------------------------------------------------------------------------------------------------- |
-| `createGuid` | `createGuid()` returns a new version 4 UUID string. It is an alias of the UUID library's `v4` function. |
+| Export                            | Kind     | Description                                                                                             |
+| --------------------------------- | -------- | ------------------------------------------------------------------------------------------------------- |
+| [`createGuid`](./create-guid.mts) | Function | `createGuid()` returns a new version 4 UUID string. It is an alias of the UUID library's `v4` function. |
 
 ## Usage
 
