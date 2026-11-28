@@ -140,6 +140,16 @@ export class ZDataSourceStatic<T> implements IZDataSource<T> {
     return new ZDataSourceStatic(items, this._options);
   }
 
+  /**
+   * Counts items that pass the request's search and filter.
+   *
+   * @param request -
+   *        The request whose search text and filter determine which items count.
+   *
+   * @returns
+   *        A promise for the count before pagination. It rejects if the data
+   *        promise rejects or the source contains an error.
+   */
   public async count(request: IZDataRequest): Promise<number> {
     const { search: _search, filter: _filter } = request;
     const data = await this._data;
@@ -158,6 +168,16 @@ export class ZDataSourceStatic<T> implements IZDataSource<T> {
     );
   }
 
+  /**
+   * Searches, filters, sorts, and paginates items in memory.
+   *
+   * @param request -
+   *        The request to apply. Pagination defaults to page one and unlimited size.
+   *
+   * @returns
+   *        A promise for the matching page. It rejects if the data promise
+   *        rejects or the source contains an error.
+   */
   public async retrieve(request: IZDataRequest): Promise<T[]> {
     const {
       page = 1,

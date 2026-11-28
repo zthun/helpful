@@ -8,7 +8,18 @@ import {
 import type { IZBrand } from "./brand.mjs";
 import { ZBrandKnown } from "./brand-known.mjs";
 
+/**
+ * Creates an in-memory data source of known brands for demos and tests.
+ */
 export abstract class ZBrandDataSourceFactory {
+  /**
+   * Creates a source that searches brand names and owners.
+   *
+   * Count and retrieval responses use a 250 ms delay.
+   *
+   * @returns
+   *        A data source populated with the known brand fixtures.
+   */
   public static create(): IZDataSource<IZBrand> {
     const search = new ZDataSearchFields(["name", "owner"]);
 

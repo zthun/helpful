@@ -6,9 +6,21 @@ import type { IZSort } from "./sort.mjs";
 import { ZSortBuilder, ZSortDirections } from "./sort.mjs";
 
 /**
- * A object that can deserialize an {@link IZSort} list from a string.
+ * Parses sort expressions into a list of {@link IZSort} criteria.
  */
 export class ZSortDeserialize implements IZDeserialize<IZSort[]> {
+  /**
+   * Parses sort expressions such as `asc(name)` or `(asc(name), desc(age))`.
+   *
+   * @param candidate -
+   *        The serialized sort string.
+   *
+   * @returns
+   *        The criteria in the order they appeared in the string.
+   *
+   * @throws
+   *        An error if a direction or a nonempty subject cannot be parsed.
+   */
   public deserialize(candidate: string): IZSort[] {
     // A sort candidate can be fully between parens to allow for multi sort
     // or can just be a single sort.

@@ -36,6 +36,9 @@ export interface IZCookie {
  * Represents a builder for an IZCookie object.
  */
 export class ZCookieBuilder {
+  /**
+   * The number of milliseconds in one 24-hour day.
+   */
   public static readonly MillisecondsOneDay = 86400000;
 
   private _cookie: IZCookie;

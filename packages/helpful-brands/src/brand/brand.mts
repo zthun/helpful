@@ -21,7 +21,7 @@ export interface IZBrand {
   name: string;
 
   /**
-   * The date in time the brand was founded.
+   * The founding date as a string. Known brands use YYYY-MM-DD.
    */
   founded?: string;
 
@@ -31,8 +31,13 @@ export interface IZBrand {
    * @example
    *
    * ```ts
-   * // The parent company of facebook is Meta.
-   * const facebook = { id: 'facebook', name: 'Facebook', founded: 2004, owner: 'Meta Platforms'}
+   * const facebook: IZBrand = {
+   *   id: "facebook",
+   *   active: true,
+   *   name: "Facebook",
+   *   founded: "2004-02-04",
+   *   owner: "Meta Platforms",
+   * };
    * ```
    */
   owner?: string;
@@ -47,8 +52,8 @@ export class ZBrandBuilder {
   /**
    * Initializes a new instance of this object.
    *
-   * The default brand will have the empty string as the id,
-   * the empty string as the name, and founded with be NaN.
+   * The initial brand is active with an empty ID and name. The founding
+   * date and owner are optional and start unset.
    */
   public constructor() {
     this._brand = {

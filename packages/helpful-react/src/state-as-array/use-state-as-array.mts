@@ -1,8 +1,14 @@
 import { castArray } from "lodash-es";
 import { useState } from "react";
 
+/**
+ * Computes a single value or an array from the current array state.
+ */
 export type ZStateAsArrayReducer<T> = (val: T[]) => T | T[];
 
+/**
+ * Updates array state from a value, an array, or a reducer.
+ */
 export type ZSetStateAsArray<T> = (
   val: T | undefined | (T | undefined)[] | ZStateAsArrayReducer<T>,
 ) => void;

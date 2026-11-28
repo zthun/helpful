@@ -2,61 +2,44 @@ import type { ZNullable, ZOptional } from "../optional/optional.mjs";
 import { tryFallback } from "./try-fallback.mjs";
 
 /**
- * Attempts to parse the string buffer as json.
+ * Parses JSON text that starts with an object or array delimiter.
  *
- * This is similar to JSON.parse, but instead of throwing
- * an error, it returns null.
- *
- * @param buffer
- *        The string buffer that may be json.
+ * @param buffer -
+ *        The text to parse, beginning with `{` or `[`.
  *
  * @returns
- *        The parsed value of the buffer when parsed as JSON. If
- *        buffer is null, undefined, or does not represent valid
- *        JSON, then null is returned.
+ *        The parsed value, or null for nullish input, any other initial
+ *        character, or a parsing error.
  */
 export function tryJsonParse<T = unknown>(
   buffer: ZOptional<string>,
 ): ZNullable<T>;
 
 /**
- * Attempts to parse the string buffer as json.
- *
- * This is similar to JSON.parse, but instead of throwing
- * an error, it returns a fallback value.
+ * Parses JSON text that starts with an object or array delimiter.
  *
  * @param buffer -
- *        The string buffer that may be json.
+ *        The text to parse, beginning with `{` or `[`.
  * @param fallback -
- *        The fallback value in the case that buffer
- *        cannot be parsed.  Note that parsing the text
- *        "null" will return null instead of the fallback.
+ *        The value returned for nullish input, any other initial
+ *        character, or a parsing error.
  *
  * @returns
- *        The parsed value of the buffer when parsed as JSON. If
- *        buffer is null, undefined, or does not represent valid
- *        JSON, then fallback is returned.
+ *        The parsed value or the supplied fallback.
  */
 export function tryJsonParse<T>(buffer: ZOptional<string>, fallback: T): T;
 
 /**
- * Attempts to parse the string buffer as json.
- *
- * This is similar to JSON.parse, but instead of throwing
- * an error, it returns the fallback.
+ * Parses JSON text that starts with an object or array delimiter.
  *
  * @param buffer -
- *        The string buffer that may be json.
+ *        The text to parse, beginning with `{` or `[`.
  * @param fallback -
- *        The fallback value in the case that buffer
- *        cannot be parsed.  Note that parsing the text
- *        "null" will return null instead of the fallback.
- *        The default value for this is null.
+ *        The value returned for nullish input, any other initial
+ *        character, or a parsing error. Defaults to null.
  *
  * @returns
- *        The parsed value of the buffer when parsed as JSON. If
- *        buffer is null, undefined, or does not represent valid
- *        JSON, then the fallback is returned.
+ *        The parsed value or the fallback.
  */
 export function tryJsonParse<T = unknown>(
   buffer: ZOptional<string>,

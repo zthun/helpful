@@ -4,7 +4,13 @@ import { isTagged, ZTag } from "@zthun/helpful-reflection";
 
 const BrandMetadata = "zthunworks:brand:metadata";
 
+/**
+ * Creates field metadata for displaying, sorting, and editing brand records.
+ */
 export abstract class ZBrandMetadata {
+  /**
+   * Returns the metadata for all supported brand fields.
+   */
   public static all(): IZMetadata[] {
     const properties = Object.getOwnPropertyNames(ZBrandMetadata);
 
@@ -17,6 +23,9 @@ export abstract class ZBrandMetadata {
     return metadata;
   }
 
+  /**
+   * Returns metadata for the sortable, read-only brand ID.
+   */
   @ZTag(BrandMetadata)
   public static id() {
     return new ZMetadataBuilder()
@@ -29,6 +38,9 @@ export abstract class ZBrandMetadata {
       .build();
   }
 
+  /**
+   * Returns metadata for the editable, sortable active flag.
+   */
   @ZTag(BrandMetadata)
   public static active() {
     return new ZMetadataBuilder()
@@ -41,6 +53,9 @@ export abstract class ZBrandMetadata {
       .build();
   }
 
+  /**
+   * Returns metadata for the editable, sortable brand name.
+   */
   @ZTag(BrandMetadata)
   public static $name() {
     return new ZMetadataBuilder()
@@ -53,6 +68,9 @@ export abstract class ZBrandMetadata {
       .build();
   }
 
+  /**
+   * Returns metadata for the founding date, displayed as Launched in yyyy-MM-dd format.
+   */
   @ZTag(BrandMetadata)
   public static launched() {
     return new ZMetadataBuilder()
@@ -66,6 +84,9 @@ export abstract class ZBrandMetadata {
       .build();
   }
 
+  /**
+   * Returns metadata for the editable, sortable owner name.
+   */
   @ZTag(BrandMetadata)
   public static owner() {
     return new ZMetadataBuilder()

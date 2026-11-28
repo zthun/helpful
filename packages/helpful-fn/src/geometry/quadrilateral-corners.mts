@@ -11,9 +11,21 @@ import { firstDefined } from "../first-where/first-where.mjs";
  *        The type of data to associate to each corner.
  */
 export interface IZQuadrilateralCorners<T = number> {
+  /**
+   * The value at the bottom-left corner.
+   */
   bottomLeft: T;
+  /**
+   * The value at the bottom-right corner.
+   */
   bottomRight: T;
+  /**
+   * The value at the top-left corner.
+   */
   topLeft: T;
+  /**
+   * The value at the top-right corner.
+   */
   topRight: T;
 }
 
@@ -21,7 +33,13 @@ export interface IZQuadrilateralCorners<T = number> {
  * A type that describes quadrilateral corners on the vertical axis.
  */
 export type ZCornersVertical<T> = {
+  /**
+   * The value shared by both bottom corners.
+   */
   bottom?: T;
+  /**
+   * The value shared by both top corners.
+   */
   top?: T;
 };
 
@@ -29,12 +47,18 @@ export type ZCornersVertical<T> = {
  * A type that describes quadrilateral corners on the horizontal axis.
  */
 export type ZCornersHorizontal<T> = {
+  /**
+   * The value shared by both left corners.
+   */
   left?: T;
+  /**
+   * The value shared by both right corners.
+   */
   right?: T;
 };
 
 /**
- * An value that a corners object can be built upon.
+ * Input for setting individual corners, pairs of corners, or all four corners.
  */
 export type ZQuadrilateralCornersLike<T = number> =
   | T
@@ -53,6 +77,12 @@ export type ZQuadrilateralCornersLike<T = number> =
 export class ZQuadrilateralCornersBuilder<T = number> {
   private _corners: IZQuadrilateralCorners<T>;
 
+  /**
+   * Initializes a new instance of this object.
+   *
+   * @param start -
+   *        The starting value for all four corners.
+   */
   public constructor(start: T) {
     this._corners = {
       bottomLeft: start,

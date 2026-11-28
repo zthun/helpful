@@ -6,14 +6,14 @@ import { ZBrandBuilder } from "./brand.mjs";
 const KnownBrand = "known-brand";
 
 /**
- * A list of all known brands.
+ * Creates built-in brand fixtures for demos and tests.
  */
 export abstract class ZBrandKnown {
   /**
    * Retrieves all known brands.
    *
    * @returns
-   *        All known brands.
+   *        A new array of all known brand records.
    */
   public static all(): IZBrand[] {
     const properties = Object.getOwnPropertyNames(ZBrandKnown);
@@ -31,7 +31,7 @@ export abstract class ZBrandKnown {
    * Constructs the brand object for {@link https://www.airbnb.com/ | Airbnb}.
    *
    * @returns
-   *        A reference to this object.
+   *        A new record for this brand.
    */
   @ZTag(KnownBrand)
   public static airbnb(): IZBrand {
@@ -46,7 +46,7 @@ export abstract class ZBrandKnown {
    * Constructs the brand object for {@link https://www.algolia.com/ | Algolia}.
    *
    * @returns
-   *        A reference to this object.
+   *        A new record for this brand.
    */
   @ZTag(KnownBrand)
   public static algolia(): IZBrand {
@@ -61,7 +61,7 @@ export abstract class ZBrandKnown {
    * Constructs the brand object for {@link https://www.android.com/ | Android}.
    *
    * @returns
-   *        A reference to this object.
+   *        A new record for this brand.
    */
   @ZTag(KnownBrand)
   public static android(): IZBrand {
@@ -77,7 +77,7 @@ export abstract class ZBrandKnown {
    * Constructs the brand object for {@link https://www.apple.com/ | Apple}.
    *
    * @returns
-   *        A reference to this object.
+   *        A new record for this brand.
    */
   @ZTag(KnownBrand)
   public static apple(): IZBrand {
@@ -92,7 +92,7 @@ export abstract class ZBrandKnown {
    * Constructs the brand object for {@link https://www.cloudflare.com/ | Cloudflare}.
    *
    * @returns
-   *        A reference to this object.
+   *        A new record for this brand.
    */
   @ZTag(KnownBrand)
   public static cloudflare(): IZBrand {
@@ -107,7 +107,7 @@ export abstract class ZBrandKnown {
    * Constructs the brand object for {@link https://codepen.io/ | CodePen}.
    *
    * @returns
-   *        A reference to this object.
+   *        A new record for this brand.
    */
   @ZTag(KnownBrand)
   public static codepen(): IZBrand {
@@ -122,7 +122,7 @@ export abstract class ZBrandKnown {
    * Constructs the brand object for {@link https://discord.com/ | Discord}.
    *
    * @returns
-   *        A reference to this object.
+   *        A new record for this brand.
    */
   @ZTag(KnownBrand)
   public static discord(): IZBrand {
@@ -137,7 +137,7 @@ export abstract class ZBrandKnown {
    * Constructs the brand object for {@link https://www.docker.com/| Docker}.
    *
    * @returns
-   *        A reference to this object.
+   *        A new record for this brand.
    */
   @ZTag(KnownBrand)
   public static docker(): IZBrand {
@@ -152,7 +152,7 @@ export abstract class ZBrandKnown {
    * Constructs the brand object for {@link https://www.dropbox.com/ | Dropbox}.
    *
    * @returns
-   *        A reference to this object.
+   *        A new record for this brand.
    */
   @ZTag(KnownBrand)
   public static dropbox(): IZBrand {
@@ -168,7 +168,7 @@ export abstract class ZBrandKnown {
    * Constructs the brand object for {@link https://www.facebook.com/ | Facebook}.
    *
    * @returns
-   *        A reference to this object.
+   *        A new record for this brand.
    */
   @ZTag(KnownBrand)
   public static facebook(): IZBrand {
@@ -184,7 +184,7 @@ export abstract class ZBrandKnown {
    * Constructs the brand object for {@link https://www.figma.com/ | Figma}.
    *
    * @returns
-   *        A reference to this object.
+   *        A new record for this brand.
    */
   @ZTag(KnownBrand)
   public static figma(): IZBrand {
@@ -199,7 +199,7 @@ export abstract class ZBrandKnown {
    * Constructs the brand object for {@link https://github.com/ | GitHub}.
    *
    * @returns
-   *        A reference to this object.
+   *        A new record for this brand.
    */
   @ZTag(KnownBrand)
   public static github(): IZBrand {
@@ -215,7 +215,7 @@ export abstract class ZBrandKnown {
    * Constructs the brand object for {@link https://www.google.com/ | Google}.
    *
    * @returns
-   *        A reference to this object.
+   *        A new record for this brand.
    */
   @ZTag(KnownBrand)
   public static google(): IZBrand {
@@ -231,7 +231,7 @@ export abstract class ZBrandKnown {
    * Constructs the brand object for {@link https://www.instagram.com/ | Instagram}.
    *
    * @returns
-   *        A reference to this object.
+   *        A new record for this brand.
    */
   @ZTag(KnownBrand)
   public static instagram(): IZBrand {
@@ -247,7 +247,7 @@ export abstract class ZBrandKnown {
    * Constructs the brand object for {@link https://www.intercom.com/ | Intercom}.
    *
    * @returns
-   *        A reference to this object.
+   *        A new record for this brand.
    */
   @ZTag(KnownBrand)
   public static intercom(): IZBrand {
@@ -262,7 +262,7 @@ export abstract class ZBrandKnown {
    * Constructs the brand object for {@link https://www.kickstarter.com/ | Kickstarter}.
    *
    * @returns
-   *        A reference to this object.
+   *        A new record for this brand.
    */
   @ZTag(KnownBrand)
   public static kickstarter(): IZBrand {
@@ -278,7 +278,7 @@ export abstract class ZBrandKnown {
    * Constructs the brand object for {@link https://line.me | Line}.
    *
    * @returns
-   *        A reference to this object.
+   *        A new record for this brand.
    */
   @ZTag(KnownBrand)
   public static line(): IZBrand {
@@ -293,7 +293,7 @@ export abstract class ZBrandKnown {
    * Constructs the brand object for {@link https://www.linkedin.com/ | LinkedIn}.
    *
    * @returns
-   *        A reference to this object.
+   *        A new record for this brand.
    */
   @ZTag(KnownBrand)
   public static linkedin(): IZBrand {
@@ -309,7 +309,7 @@ export abstract class ZBrandKnown {
    * Constructs the brand object for {@link https://medium.com/ | Medium}.
    *
    * @returns
-   *        A reference to this object.
+   *        A new record for this brand.
    */
   @ZTag(KnownBrand)
   public static medium(): IZBrand {
@@ -325,7 +325,7 @@ export abstract class ZBrandKnown {
    * Constructs the brand object for {@link https://www.paypal.com/ | PayPal}.
    *
    * @returns
-   *        A reference to this object.
+   *        A new record for this brand.
    */
   @ZTag(KnownBrand)
   public static paypal(): IZBrand {
@@ -340,7 +340,7 @@ export abstract class ZBrandKnown {
    * Constructs the brand object for {@link https://slack.com/ | Slack}.
    *
    * @returns
-   *        A reference to this object.
+   *        A new record for this brand.
    */
   @ZTag(KnownBrand)
   public static slack(): IZBrand {
@@ -355,7 +355,7 @@ export abstract class ZBrandKnown {
    * Constructs the brand object for {@link https://www.squarespace.com/ | Squarespace}.
    *
    * @returns
-   *        A reference to this object.
+   *        A new record for this brand.
    */
   @ZTag(KnownBrand)
   public static squarespace(): IZBrand {
@@ -370,7 +370,7 @@ export abstract class ZBrandKnown {
    * Constructs the brand object for {@link https://stackoverflow.com/ | StackOverflow}.
    *
    * @returns
-   *        A reference to this object.
+   *        A new record for this brand.
    */
   @ZTag(KnownBrand)
   public static stackOverflow(): IZBrand {
@@ -386,7 +386,7 @@ export abstract class ZBrandKnown {
    * Constructs the brand object for {@link https://stripe.com/ | Stripe}.
    *
    * @returns
-   *        A reference to this object.
+   *        A new record for this brand.
    */
   @ZTag(KnownBrand)
   public static stripe(): IZBrand {
@@ -401,7 +401,7 @@ export abstract class ZBrandKnown {
    * Constructs the brand object for {@link https://www.shopify.com/ | Shopify}.
    *
    * @returns
-   *        A reference to this object.
+   *        A new record for this brand.
    */
   @ZTag(KnownBrand)
   public static shopify(): IZBrand {
@@ -416,7 +416,7 @@ export abstract class ZBrandKnown {
    * Constructs the brand object for {@link https://www.tiktok.com | TikTok}.
    *
    * @returns
-   *        A reference to this object.
+   *        A new record for this brand.
    */
   @ZTag(KnownBrand)
   public static tiktok(): IZBrand {
@@ -431,7 +431,7 @@ export abstract class ZBrandKnown {
    * Constructs the brand object for {@link https://twitter.com/ | Twitter (Now X)}
    *
    * @returns
-   *        A reference to this object.
+   *        A new record for this brand.
    */
   @ZTag(KnownBrand)
   public static twitter(): IZBrand {
@@ -448,7 +448,7 @@ export abstract class ZBrandKnown {
    * Constructs the brand object for the {@link https://www.usps.com/ | United States Postal Service}.
    *
    * @returns
-   *        A reference to this object.
+   *        A new record for this brand.
    */
   @ZTag(KnownBrand)
   public static usps(): IZBrand {
@@ -463,7 +463,7 @@ export abstract class ZBrandKnown {
    * Constructs the brand object for {@link https://vimeo.com/ | Vimeo}.
    *
    * @returns
-   *        A reference to this object.
+   *        A new record for this brand.
    */
   @ZTag(KnownBrand)
   public static vimeo(): IZBrand {
@@ -478,7 +478,7 @@ export abstract class ZBrandKnown {
    * Constructs the brand object for {@link https://www.whatsapp.com/| WhatsApp}.
    *
    * @returns
-   *        A reference to this object.
+   *        A new record for this brand.
    */
   @ZTag(KnownBrand)
   public static whatsapp(): IZBrand {
@@ -494,7 +494,7 @@ export abstract class ZBrandKnown {
    * Constructs the brand object for {@link https://www.microsoft.com/en-us/windows | Windows}.
    *
    * @returns
-   *        A reference to this object.
+   *        A new record for this brand.
    */
   @ZTag(KnownBrand)
   public static windows(): IZBrand {
@@ -510,7 +510,7 @@ export abstract class ZBrandKnown {
    * Constructs the brand object for {@link https://www.wix.com/ | Wix}.
    *
    * @returns
-   *        A reference to this object.
+   *        A new record for this brand.
    */
   @ZTag(KnownBrand)
   public static wix(): IZBrand {
@@ -525,7 +525,7 @@ export abstract class ZBrandKnown {
    * Constructs the brand object for {@link https://wordpress.com/ | WordPress}.
    *
    * @returns
-   *        A reference to this object.
+   *        A new record for this brand.
    */
   @ZTag(KnownBrand)
   public static wordpress(): IZBrand {
@@ -540,7 +540,7 @@ export abstract class ZBrandKnown {
    * Constructs the brand object for {@link https://twitter.com/ | X (Formally Twitter)}.
    *
    * @returns
-   *        A reference to this object.
+   *        A new record for this brand.
    */
   @ZTag(KnownBrand)
   public static x(): IZBrand {
@@ -557,7 +557,7 @@ export abstract class ZBrandKnown {
    * Constructs the brand object for {@link https://www.youtube.com/ | YouTube}.
    *
    * @returns
-   *        A reference to this object.
+   *        A new record for this brand.
    */
   @ZTag(KnownBrand)
   public static youtube(): IZBrand {

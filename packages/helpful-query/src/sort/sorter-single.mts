@@ -18,16 +18,45 @@ export class ZSorterSingle implements IZSorter {
     [this._sorted] = initial;
   }
 
+  /**
+   * Returns the one-based position of a matching subject.
+   *
+   * @param subject -
+   *        The subject to look up.
+   *
+   * @returns
+   *        1 if the subject matches the stored subject, or -1 otherwise. When
+   *        both the stored subject and this argument are undefined, returns 1.
+   */
   public index(subject?: string): number {
     return this._sorted?.subject === subject ? 1 : -1;
   }
 
+  /**
+   * Returns the direction for the requested subject.
+   *
+   * @param subject -
+   *        The subject to look up.
+   *
+   * @returns
+   *        The direction of the matching criterion, or undefined if none matches.
+   */
   public sorted(subject?: string): ZSortDirection | undefined {
     return this._sorted && this._sorted.subject === subject
       ? this._sorted.direction
       : undefined;
   }
 
+  /**
+   * Cycles a subject through ascending, descending, and unsorted states.
+   * Choosing a different subject starts a new ascending sort.
+   *
+   * @param subject -
+   *        The subject to sort. Omit it to sort by the whole item.
+   *
+   * @returns
+   *        An array containing the active criterion, or an empty array.
+   */
   public sort(subject?: string): IZSort[] {
     this._sorted = this._sorted?.subject === subject ? this._sorted : undefined;
 

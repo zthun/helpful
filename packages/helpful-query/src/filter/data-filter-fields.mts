@@ -41,6 +41,17 @@ export class ZDataFilterFields<TData> implements IZDataMatch<TData, IZFilter> {
     return comparator(compareAgainst, value);
   }
 
+  /**
+   * Evaluates the filter against an object field or the entire data item.
+   *
+   * @param data -
+   *        The value to test.
+   * @param filter -
+   *        The expression to evaluate. An empty subject selects the entire value.
+   *
+   * @returns
+   *        Whether the data satisfies the filter.
+   */
   public match(data: TData, filter: IZFilter): boolean {
     if (isLogicFilter(filter)) {
       return this._matchLogicFilter(data, filter);

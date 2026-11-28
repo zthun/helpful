@@ -10,6 +10,15 @@ import { isUnaryFilter } from "./filter-unary.mjs";
  * Represents a serializer that can serialize a filter object to a string.
  */
 export class ZFilterSerialize implements IZSerialize<IZFilter> {
+  /**
+   * Serializes a filter as an operator expression, including nested clauses.
+   *
+   * @param candidate -
+   *        The filter to serialize.
+   *
+   * @returns
+   *        The expression, or undefined for a nullish or unrecognized filter.
+   */
   public serialize(candidate: IZFilter | null | undefined): string | undefined {
     if (isBinaryFilter(candidate)) {
       return `${candidate.operator}(${candidate.subject}, ${JSON.stringify(candidate.value)})`;

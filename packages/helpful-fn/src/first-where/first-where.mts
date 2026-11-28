@@ -104,9 +104,9 @@ export function firstDefined<T = any>(
  * const shouldBeDefined = firstTruthy('Fallback', null, undefined, 'Defined');
  * // 'Fallback'
  * const shouldBeFallback = firstTruthy('Fallback', '', undefined);
- * const shouldAlsoBeFallback = firstDefined('Fallback', 0, false);
+ * const shouldAlsoBeFallback = firstTruthy('Fallback', 0, false);
  * // 'First'
- * const shouldBeFirst = firstDefined('Fallback', 'First', null, false, 0, NaN);
+ * const shouldBeFirst = firstTruthy('Fallback', 'First', null, false, 0, NaN);
  * ```
  */
 export function firstTruthy<T = any>(

@@ -1,8 +1,14 @@
+/**
+ * Decides whether a key and value should be included in a picked object.
+ */
 export type PickPredicate = (
   key: number | string | symbol,
   value: any,
 ) => boolean;
 
+/**
+ * The result type for picking a subset of properties, including nullish values.
+ */
 export type PickResult<T> = Partial<T> | null | undefined;
 
 /**
