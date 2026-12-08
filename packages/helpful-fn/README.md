@@ -36,7 +36,7 @@ Type-only exports can be imported with `import type`.
 | [enum](./src/enum/README.md)                   | Check enum values and associate them with display metadata.                                         |
 | [file-size](./src/file-size/README.md)         | Convert binary file-size units into bytes. Each conversion rounds up to a whole byte.               |
 | [first-where](./src/first-where/README.md)     | Select the first matching value from an argument list, with a fallback.                             |
-| [function](./src/function/README.md)           | Describe functions that supply values without taking arguments. These exports are TypeScript types. |
+| [function](./src/function/README.md)           | Type actions, consumers, suppliers, and functions with up to two arguments.                         |
 | [geometry](./src/geometry/README.md)           | Describe points, sides, and corners, and calculate rectangle dimensions and placement.              |
 | [global](./src/global/README.md)               | Access the global object without referring to DOM-specific globals.                                 |
 | [join-defined](./src/join-defined/README.md)   | Join values into strings while omitting nullish values and conditionally excluded items.            |
