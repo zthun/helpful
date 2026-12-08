@@ -34,11 +34,11 @@
     "@zthun/cirque": "^7.2.17",
     "@zthun/cirque-du-react": "^7.2.17",
     "@zthun/janitor-ts-config": "^21.2.8",
-    "@zthun/janitor-vite": "^21.2.8",
+    "@zthun/janitor-vite": "^21.2.9",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "typescript": "^6.0.3",
-    "vite": "^8.4.0",
+    "vite": "^8.4.1",
     "vitest": "^5.1.2",
     "vitest-mock-extended": "^6.0.1"
   },
