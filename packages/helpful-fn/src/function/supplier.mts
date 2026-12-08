@@ -1,14 +1,23 @@
 /**
- * A function with no arguments that returns a value.
+ * A zero-argument function that supplies a value.
+ *
+ * @typeParam T -
+ *        The supplied value type.
  */
 export type ZSupplier<T> = () => T;
 
 /**
- * A function with no arguments that returns a promise to a value.
+ * A zero-argument function that returns a promise for the supplied value.
+ *
+ * @typeParam T -
+ *        The resolved value type.
  */
 export type ZSupplierAsync<T> = ZSupplier<Promise<T>>;
 
 /**
- * A value or supplier of a value.
+ * Either a value or a zero-argument function that supplies it.
+ *
+ * @typeParam T -
+ *        The value type.
  */
 export type ZSupplierMaybe<T> = ZSupplier<T> | T;
