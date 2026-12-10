@@ -14,14 +14,14 @@ describe("ZAddressBuilder", () => {
       );
     });
 
-    it("should set the city", () => {
+    it("should set the locality", () => {
       const expected = "San Diego";
       expect(createTestTarget().locality(expected).build().locality).toEqual(
         expected,
       );
     });
 
-    it("should set the state", () => {
+    it("should set the region", () => {
       const expected = "Nevada";
       expect(createTestTarget().region(expected).build().region).toEqual(
         expected,
