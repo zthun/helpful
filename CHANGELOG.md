@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [11.3.0](https://github.com/zthun/helpful/compare/v11.2.0...v11.3.0) (2026-12-10)
+
+### Features
+
+- address model ([5bab25f](https://github.com/zthun/helpful/commit/5bab25f8f8961d4a2908b200c2cc6ff254b228e2))
+
 # [11.2.0](https://github.com/zthun/helpful/compare/v11.1.0...v11.2.0) (2026-12-10)
 
 ### Features
