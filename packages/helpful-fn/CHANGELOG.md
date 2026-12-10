@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [11.2.0](https://github.com/zthun/helpful/compare/v11.1.0...v11.2.0) (2026-12-10)
+
+### Features
+
+- branded types ([299e531](https://github.com/zthun/helpful/commit/299e531211289bbe3f35acbb6a5f9be8c872812f))
+
 # [11.1.0](https://github.com/zthun/helpful/compare/v11.0.1...v11.1.0) (2026-12-08)
 
 ### Features
