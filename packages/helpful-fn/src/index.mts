@@ -1,5 +1,6 @@
 export * from "./anchor/anchor.mjs";
 export * from "./assert/assert.mjs";
+export * from "./branded/branded.mjs";
 export * from "./cast/cast-enum.mjs";
 export * from "./cast/cast-extension.mjs";
 export * from "./cast/cast-number.mjs";
