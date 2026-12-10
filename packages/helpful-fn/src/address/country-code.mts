@@ -1,5 +1,5 @@
 /**
- * Officially assigned ISO 3166-1 alpha-2 codes for countries and territories.
+ * ISO 3166-1 alpha-2 codes for countries and territories, plus an unknown value.
  */
 export enum ZCountryCode {
   Afghanistan = "AF",
@@ -251,5 +251,7 @@ export enum ZCountryCode {
   Yemen = "YE",
   Zambia = "ZM",
   Zimbabwe = "ZW",
+
+  /** A placeholder for cases where the country is unknown. */
   Unknown = "UNKNOWN",
 }
