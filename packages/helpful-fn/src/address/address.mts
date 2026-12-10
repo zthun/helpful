@@ -47,7 +47,7 @@ export class ZAddressBuilder {
    * @returns
    *        This builder.
    */
-  public street(value: string | undefined): this {
+  public street(value?: string): this {
     this._address.street = value;
     return this;
   }
@@ -60,13 +60,17 @@ export class ZAddressBuilder {
    * @returns
    *        This builder.
    */
-  public locality(value: string | undefined): this {
+  public locality(value?: string): this {
     this._address.locality = value;
     return this;
   }
 
   /** An alias for {@link ZAddressBuilder.locality}. */
   public city = this.locality;
+  /** An alias for {@link ZAddressBuilder.locality} */
+  public town = this.locality;
+  /** An alias for {@link ZAddressBuilder.locality} */
+  public municipality = this.locality;
 
   /**
    * Sets the postal code.
@@ -76,7 +80,7 @@ export class ZAddressBuilder {
    * @returns
    *        This builder.
    */
-  public postal(value: string | undefined): this {
+  public postal(value?: string): this {
     this._address.postal = value;
     return this;
   }
@@ -92,7 +96,7 @@ export class ZAddressBuilder {
    * @returns
    *        This builder.
    */
-  public region(value: string | undefined): this {
+  public region(value?: string): this {
     this._address.region = value;
     return this;
   }
@@ -111,7 +115,7 @@ export class ZAddressBuilder {
    * @returns
    *        This builder.
    */
-  public country(value: ZCountryCode | undefined): this {
+  public country(value?: ZCountryCode): this {
     this._address.country = value;
     return this;
   }
