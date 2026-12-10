@@ -21,8 +21,10 @@ Type-only exports can be imported with `import type`.
 
 | Feature                                        | Description                                                                                        |
 | ---------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| [address](./src/address/README.md)             | Model and build postal addresses with country and territory codes.                                 |
 | [anchor](./src/anchor/README.md)               | Define anchor points for alignment and positioning in two-dimensional space.                       |
 | [assert](./src/assert/README.md)               | Collect failed claims and throw an error after checking them all.                                  |
+| [branded](./src/branded/README.md)             | Distinguish values that share an underlying TypeScript type.                                       |
 | [cast](./src/cast/README.md)                   | Normalize values into enum values, file extensions, numbers, or supplier functions.                |
 | [cookie](./src/cookie/README.md)               | Describe cookies and construct cookie data with a fluent builder.                                  |
 | [count-buckets](./src/count-buckets/README.md) | Calculate how many buckets or pages are needed for a number of items.                              |
