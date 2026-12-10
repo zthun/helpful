@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [11.2.0](https://github.com/zthun/helpful/compare/v11.1.0...v11.2.0) (2026-12-10)
+
+**Note:** Version bump only for package @zthun/helpful-query
+
 # [11.1.0](https://github.com/zthun/helpful/compare/v11.0.1...v11.1.0) (2026-12-08)
 
 **Note:** Version bump only for package @zthun/helpful-query
