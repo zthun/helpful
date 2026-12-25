@@ -31,10 +31,10 @@
     "rxjs": "^7.8.2"
   },
   "devDependencies": {
-    "@zthun/cirque": "^7.2.19",
-    "@zthun/cirque-du-react": "^7.2.19",
+    "@zthun/cirque": "^7.2.20",
+    "@zthun/cirque-du-react": "^7.2.20",
     "@zthun/janitor-ts-config": "^21.2.8",
-    "@zthun/janitor-vite": "^21.2.10",
+    "@zthun/janitor-vite": "^21.2.13",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "typescript": "^6.0.3",
