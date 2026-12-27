@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [11.3.4](https://github.com/zthun/helpful/compare/v11.3.3...v11.3.4) (2026-12-27)
+
+**Note:** Version bump only for package @zthun/helpful-fn
+
 ## [11.3.3](https://github.com/zthun/helpful/compare/v11.3.2...v11.3.3) (2026-12-25)
 
 **Note:** Version bump only for package @zthun/helpful-fn
