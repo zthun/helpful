@@ -34,10 +34,13 @@ export class ZFilterUnaryBuilder {
 
   /**
    * Initializes a new instance of this object.
+   *
+   * @param subject -
+   *        The initial subject.  Can be changed later.
    */
-  public constructor() {
+  public constructor(subject = "") {
     this._filter = {
-      subject: null as any,
+      subject,
       operator: ZOperatorUnary.IsNull,
       __type__: "unary",
     };
