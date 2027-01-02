@@ -5,22 +5,35 @@ import type {
   ZOperatorCollection,
 } from "./filter-collection.mjs";
 import { ZOperatorsCollection } from "./filter-collection.mjs";
+import type {
+  IZFilterConstant,
+  ZOperatorConstant,
+} from "./filter-constant.mjs";
+import { ZOperatorsConstant } from "./filter-constant.mjs";
 import type { IZFilterLogic, ZOperatorLogic } from "./filter-logic.mjs";
 import { ZOperatorsLogic } from "./filter-logic.mjs";
 import type { IZFilterUnary, ZOperatorUnary } from "./filter-unary.mjs";
 import { ZOperatorsUnary } from "./filter-unary.mjs";
 
 /**
- * Represents one of the filter types.
+ * A field comparison, collection test, constant, or logical group of filters.
  */
 export type IZFilter =
-  IZFilterBinary | IZFilterLogic | IZFilterCollection | IZFilterUnary;
+  | IZFilterBinary
+  | IZFilterCollection
+  | IZFilterConstant
+  | IZFilterLogic
+  | IZFilterUnary;
 
 /**
- * Represents one of the operator types.
+ * An operator name accepted by the filter expression parser.
  */
 export type ZOperatorFilter =
-  ZOperatorBinary | ZOperatorCollection | ZOperatorLogic | ZOperatorUnary;
+  | ZOperatorBinary
+  | ZOperatorCollection
+  | ZOperatorConstant
+  | ZOperatorLogic
+  | ZOperatorUnary;
 
 /**
  * A list of all possible filter operators in one collection.
@@ -28,5 +41,6 @@ export type ZOperatorFilter =
 export const ZOperatorsFilter = ([] as ZOperatorFilter[])
   .concat(ZOperatorsBinary)
   .concat(ZOperatorsCollection)
+  .concat(ZOperatorsConstant)
   .concat(ZOperatorsLogic)
   .concat(ZOperatorsUnary);

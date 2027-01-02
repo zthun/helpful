@@ -3,6 +3,7 @@ export * from "./filter/data-filter-fields.mjs";
 export * from "./filter/filter.mjs";
 export * from "./filter/filter-binary.mjs";
 export * from "./filter/filter-collection.mjs";
+export * from "./filter/filter-constant.mjs";
 export * from "./filter/filter-deserialize.mjs";
 export * from "./filter/filter-logic.mjs";
 export * from "./filter/filter-serialize.mjs";

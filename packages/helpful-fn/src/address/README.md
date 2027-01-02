@@ -25,10 +25,20 @@ const address = new ZAddressBuilder()
   .build();
 ```
 
-`city()` sets `locality`, `zip()` sets `postal`, and `state()` and `province()`
-both set `region`. Postal codes are strings, which preserves leading zeros,
-letters, and separators. The builder stores values as supplied. Use
-`ZCountryCode.Unknown` to explicitly represent an unknown country.
+`city()`, `town()`, and `municipality()` all set `locality`. Similarly, `zip()`
+sets `postal`, and `state()` and `province()` set `region`. The last call for
+each field wins. Calling a setter without an argument sets it to `undefined`.
+
+```ts
+const updated = new ZAddressBuilder().copy(address).town("Salem").zip().build();
+updated.locality; // "Salem"
+updated.postal; // undefined
+address.postal; // "02108"
+```
+
+Postal codes are strings, which preserves leading zeros, letters, and
+separators. The builder stores values as supplied. Use `ZCountryCode.Unknown` to
+explicitly represent an unknown country.
 
 `copy(address)` replaces the builder's contents with a copy. Each `build()`
 returns an independent snapshot. `holmes()` fills in a sample address for tests

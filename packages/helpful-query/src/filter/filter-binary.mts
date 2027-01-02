@@ -67,10 +67,13 @@ export class ZFilterBinaryBuilder {
 
   /**
    * Initializes a new instance of this object.
+   *
+   * @param subject -
+   *        The initial field path. Defaults to an empty string to compare the entire item.
    */
-  public constructor() {
+  public constructor(subject = "") {
     this._filter = {
-      subject: "",
+      subject,
       value: null,
       operator: ZOperatorBinary.Equal,
       __type__: ZFilterBinaryBuilder.Type,
@@ -119,13 +122,21 @@ export class ZFilterBinaryBuilder {
     return this;
   }
 
+  private _relationToValue(relationship: ZOperatorBinary, value?: any) {
+    const next = this.operator(relationship);
+    return value === undefined ? next : next.value(value);
+  }
+
   /**
    * Constructs an equal relationship.
+   *
+   * @param value -
+   *        The value to set.
    *
    * @returns
    *        This object
    */
-  public equal = this.operator.bind(this, ZOperatorBinary.Equal);
+  public equal = this._relationToValue.bind(this, ZOperatorBinary.Equal);
 
   /**
    * Constructs a not equal filter.
@@ -133,7 +144,7 @@ export class ZFilterBinaryBuilder {
    * @returns
    *        This object
    */
-  public notEqual = this.operator.bind(this, ZOperatorBinary.NotEqual);
+  public notEqual = this._relationToValue.bind(this, ZOperatorBinary.NotEqual);
 
   /**
    * Constructs a less than filter.
@@ -141,7 +152,7 @@ export class ZFilterBinaryBuilder {
    * @returns
    *        This object
    */
-  public lessThan = this.operator.bind(this, ZOperatorBinary.LessThan);
+  public lessThan = this._relationToValue.bind(this, ZOperatorBinary.LessThan);
 
   /**
    * Constructs a greater than filter.
@@ -149,7 +160,10 @@ export class ZFilterBinaryBuilder {
    * @returns
    *        This object.
    */
-  public greaterThan = this.operator.bind(this, ZOperatorBinary.GreaterThan);
+  public greaterThan = this._relationToValue.bind(
+    this,
+    ZOperatorBinary.GreaterThan,
+  );
 
   /**
    * Constructs a less than or equal to filter.
@@ -157,7 +171,7 @@ export class ZFilterBinaryBuilder {
    * @returns
    *        This object.
    */
-  public lessThanEqualTo = this.operator.bind(
+  public lessThanEqualTo = this._relationToValue.bind(
     this,
     ZOperatorBinary.LessThanEqualTo,
   );
@@ -168,7 +182,7 @@ export class ZFilterBinaryBuilder {
    * @returns
    *        This object.
    */
-  public greaterThanEqualTo = this.operator.bind(
+  public greaterThanEqualTo = this._relationToValue.bind(
     this,
     ZOperatorBinary.GreaterThanEqualTo,
   );
@@ -179,7 +193,7 @@ export class ZFilterBinaryBuilder {
    * @returns
    *        This object.
    */
-  public like = this.operator.bind(this, ZOperatorBinary.Like);
+  public like = this._relationToValue.bind(this, ZOperatorBinary.Like);
 
   /**
    * Constructs a starts with filter.
@@ -187,7 +201,10 @@ export class ZFilterBinaryBuilder {
    * @returns
    *        This object.
    */
-  public startsWith = this.operator.bind(this, ZOperatorBinary.StartsWith);
+  public startsWith = this._relationToValue.bind(
+    this,
+    ZOperatorBinary.StartsWith,
+  );
 
   /**
    * Constructs an ends with filter.
@@ -195,7 +212,7 @@ export class ZFilterBinaryBuilder {
    * @returns
    *        This object.
    */
-  public endsWith = this.operator.bind(this, ZOperatorBinary.EndsWith);
+  public endsWith = this._relationToValue.bind(this, ZOperatorBinary.EndsWith);
 
   /**
    * Returns a copy of the currently built filter.
@@ -231,11 +248,13 @@ export const ZOperatorsBinary = values(ZOperatorBinary);
 const _ZOperatorsBinaryLookup = keyBy(ZOperatorsBinary);
 
 /**
- * Gets whether a candidate string represents a binary operator.
+ * Checks for a binary comparison operator.
+ *
+ * @param candidate -
+ *        The operator name to check, without parentheses.
  *
  * @returns
- *        Type guard true if candidate is a binary operator, false
- *        otherwise.
+ *        Whether the name belongs to {@link ZOperatorBinary}.
  */
 export function isBinaryOperator(
   candidate: string | null | undefined,

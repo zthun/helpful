@@ -14,6 +14,10 @@ import {
   isCollectionOperator,
   ZFilterCollectionBuilder,
 } from "./filter-collection.mjs";
+import {
+  isConstantOperator,
+  ZFilterConstantBuilder,
+} from "./filter-constant.mjs";
 import type { IZFilterLogic, ZOperatorLogic } from "./filter-logic.mjs";
 import { isLogicOperator, ZFilterLogicBuilder } from "./filter-logic.mjs";
 import type { IZFilterUnary, ZOperatorUnary } from "./filter-unary.mjs";
@@ -24,15 +28,18 @@ import { isUnaryOperator, ZFilterUnaryBuilder } from "./filter-unary.mjs";
  */
 export class ZFilterDeserialize implements IZDeserialize<IZFilter> {
   /**
-   * Attempts to parse an {@link IZFilter} from the candidate string.
+   * Parses a single filter expression, including nested logical clauses.
+   * Constant operators require empty parentheses, as in `and(true(), null(subject))`.
    *
    * @param candidate -
    *        The candidate string to parse.
    *
    * @returns
    *        The filter parsed from the candidate.
+   *
    * @throws
-   *        If there is a syntax error in candidate.
+   *        An error for an unknown operator, invalid arguments, missing
+   *        parentheses, or trailing text.
    */
   public deserialize(candidate: string): IZFilter {
     const [filter, rest] = this._parseFilter(candidate);
@@ -155,6 +162,17 @@ export class ZFilterDeserialize implements IZDeserialize<IZFilter> {
 
   private _parseFilter(candidate: string): [IZFilter, string] {
     const [operator, rest] = peel(trim(candidate), ZOperatorsFilter);
+
+    if (isConstantOperator(operator)) {
+      const [args, remaining] = this._peelBetweenParens(rest);
+      if (trim(args)) {
+        throw new Error(`Expected no arguments for ${operator} filter.`);
+      }
+      return [
+        new ZFilterConstantBuilder().operator(operator).build(),
+        remaining,
+      ];
+    }
 
     if (isUnaryOperator(operator)) {
       return this._parseUnaryFilter(operator, rest);

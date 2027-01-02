@@ -1,9 +1,9 @@
 # Helpful Functions
 
-Provides a basic set of JavaScript functions and classes that are not a part of
-the JavaScript engine or lodash.
-
-Helpful Functions can be used in Node.js as well as browsers.
+Use these utilities in Node.js or the browser to work with optional values,
+format dates and sizes, or build data objects such as addresses and email
+messages. The feature guides below list the functions, builders, and TypeScript
+types available from the package.
 
 ## Installation
 

@@ -34,7 +34,8 @@ export interface IZAddress {
 /**
  * Builds a full or partial address with chainable setters.
  *
- * A new builder starts with an empty address.
+ * A new builder starts with an empty address. Calling a field setter without
+ * an argument sets that field to `undefined`. Aliases write the same field.
  */
 export class ZAddressBuilder {
   private _address: IZAddress = {};
@@ -67,9 +68,9 @@ export class ZAddressBuilder {
 
   /** An alias for {@link ZAddressBuilder.locality}. */
   public city = this.locality;
-  /** An alias for {@link ZAddressBuilder.locality} */
+  /** An alias for {@link ZAddressBuilder.locality}. */
   public town = this.locality;
-  /** An alias for {@link ZAddressBuilder.locality} */
+  /** An alias for {@link ZAddressBuilder.locality}. */
   public municipality = this.locality;
 
   /**

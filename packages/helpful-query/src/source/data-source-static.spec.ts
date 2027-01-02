@@ -5,6 +5,7 @@ import { ZDataFilterFields } from "../filter/data-filter-fields.mjs";
 import type { IZFilter } from "../filter/filter.mjs";
 import { ZFilterBinaryBuilder } from "../filter/filter-binary.mjs";
 import { ZFilterCollectionBuilder } from "../filter/filter-collection.mjs";
+import { ZFilterConstantBuilder } from "../filter/filter-constant.mjs";
 import { ZFilterLogicBuilder } from "../filter/filter-logic.mjs";
 import { ZFilterUnaryBuilder } from "../filter/filter-unary.mjs";
 import { ZDataSearchFields } from "../search/data-search-fields.mjs";
@@ -454,6 +455,34 @@ describe("ZDataSourceStatic", () => {
       await assertMatchesData(objects, undefined);
     });
 
+    describe("Constant", () => {
+      it.each([true, false])(
+        "retrieves and counts matches for %s",
+        async (value) => {
+          const target = createTestTarget();
+          const request = new ZDataRequestBuilder()
+            .filter(new ZFilterConstantBuilder(value).build())
+            .build();
+          const expected = value ? objects : [];
+
+          expect(await target.retrieve(request)).toEqual(expected);
+          expect(await target.count(request)).toBe(expected.length);
+        },
+      );
+
+      it("evaluates a constant alongside a field comparison", async () => {
+        const filter = new ZFilterLogicBuilder()
+          .or()
+          .clause(new ZFilterConstantBuilder(false).build())
+          .clause(
+            new ZFilterBinaryBuilder("person.id").equal().value(10).build(),
+          )
+          .build();
+
+        await assertMatchesData([objects[10]], filter);
+      });
+    });
+
     describe("Binary", () => {
       describe("Equals", () => {
         it("should match data when the value is exact [path]", async () => {
@@ -665,11 +694,7 @@ describe("ZDataSourceStatic", () => {
         it("should match data when the value is in the specific set of data [path]", async () => {
           await assertMatchesData(
             [data[10], data[11], data[12]],
-            new ZFilterCollectionBuilder()
-              .subject("person.id")
-              .in()
-              .values([10, 11, 12])
-              .build(),
+            new ZFilterCollectionBuilder("person.id").in([10, 11, 12]).build(),
           );
         });
 
@@ -692,11 +717,7 @@ describe("ZDataSourceStatic", () => {
           const exclude = ranges.filter((i) => i < 95);
           await assertMatchesData(
             [data[95], data[96], data[97], data[98], data[99]],
-            new ZFilterCollectionBuilder()
-              .subject("person.id")
-              .notIn()
-              .values(exclude)
-              .build(),
+            new ZFilterCollectionBuilder("person.id").notIn(exclude).build(),
           );
         });
 

@@ -34,7 +34,7 @@
     "@zthun/cirque": "^7.2.21",
     "@zthun/cirque-du-react": "^7.2.21",
     "@zthun/janitor-ts-config": "^21.3.3",
-    "@zthun/janitor-vite": "^21.3.3",
+    "@zthun/janitor-vite": "^21.4.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "typescript": "^6.0.3",

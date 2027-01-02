@@ -1,12 +1,9 @@
 /**
- * The root filter that contains metadata information about the filter.
- *
- * The main purpose of this is to ensure that filters get the
- * __type__ information to correctly identify how to handle them.
+ * Metadata shared by all filter types.
  */
 export interface IZFilterMetadata {
   /**
-   * Metadata type information about this filter.
+   * The filter kind used by type guards to identify its shape.
    */
   __type__: string;
 }
@@ -14,24 +11,24 @@ export interface IZFilterMetadata {
 /**
  * Represents a filter that contains a given operator.
  *
- * @param TOperator -
+ * @typeParam TOperator -
  *        The type of the operator.
  */
 export interface IZFilterOperator<TOperator> extends IZFilterMetadata {
   /**
-   * The operator that relates the subject to something.
+   * The operation to evaluate, such as `true`, `null`, or `and`.
    */
   operator: TOperator;
 }
 
 /**
- * Represents a filter with an operator and contains a subject on a given target.
+ * A filter that tests a field or the entire data item.
  */
 export interface IZFilterSubject<
   TOperator,
 > extends IZFilterOperator<TOperator> {
   /**
-   * The filed to sort by.
+   * The field path to test, or an empty string to test the item itself.
    */
   subject: string;
 }

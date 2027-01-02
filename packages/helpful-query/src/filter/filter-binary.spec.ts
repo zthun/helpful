@@ -3,13 +3,13 @@ import { describe, expect, it } from "vitest";
 import { ZFilterBinaryBuilder, ZOperatorBinary } from "./filter-binary.mjs";
 
 describe("Binary Filter", () => {
-  function createTestTarget() {
-    return new ZFilterBinaryBuilder();
+  function createTestTarget(initialSubject?: string) {
+    return new ZFilterBinaryBuilder(initialSubject);
   }
 
-  it("sets the field.", () => {
+  it("sets the subject.", () => {
     const expected = "field";
-    expect(createTestTarget().subject(expected).build().subject).toEqual(
+    expect(createTestTarget("id").subject(expected).build().subject).toEqual(
       expected,
     );
   });
@@ -20,7 +20,7 @@ describe("Binary Filter", () => {
   });
 
   it("sets the operator to equal.", () => {
-    expect(createTestTarget().equal().build().operator).toEqual(
+    expect(createTestTarget().equal(100).build().operator).toEqual(
       ZOperatorBinary.Equal,
     );
   });

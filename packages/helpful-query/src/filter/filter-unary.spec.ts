@@ -3,13 +3,13 @@ import { describe, expect, it } from "vitest";
 import { ZFilterUnaryBuilder, ZOperatorUnary } from "./filter-unary.mjs";
 
 describe("Unary Filter", () => {
-  function createTestTarget() {
-    return new ZFilterUnaryBuilder();
+  function createTestTarget(initialSubject?: string) {
+    return new ZFilterUnaryBuilder(initialSubject);
   }
 
   it("sets the field.", () => {
     const expected = "field";
-    expect(createTestTarget().subject(expected).build().subject).toEqual(
+    expect(createTestTarget("id").subject(expected).build().subject).toEqual(
       expected,
     );
   });

@@ -1,7 +1,8 @@
 # Helpful Reflection
 
-Provides reflection decorators that help describe metadata about a class,
-function, or field.
+Use `@ZTag` to mark classes, methods, or properties with a name and `isTagged`
+to check for that name at runtime. The lookup also finds tags inherited from a
+base class.
 
 ## Installation
 
@@ -33,4 +34,16 @@ import { isTagged, ZTag } from "@zthun/helpful-reflection";
 class User {}
 
 isTagged("entity", User); // true
+```
+
+For instance members, pass the prototype and the member name. For static
+members, pass the constructor and the member name.
+
+```ts
+class Account {
+  @ZTag("hidden")
+  internalId = 0;
+}
+
+isTagged("hidden", Account.prototype, "internalId"); // true
 ```

@@ -6,13 +6,13 @@ import {
 } from "./filter-collection.mjs";
 
 describe("Collection Filter", () => {
-  function createTestTarget() {
-    return new ZFilterCollectionBuilder();
+  function createTestTarget(initialSubject?: string) {
+    return new ZFilterCollectionBuilder(initialSubject);
   }
 
   it("sets the field.", () => {
     const expected = "field";
-    expect(createTestTarget().subject(expected).build().subject).toEqual(
+    expect(createTestTarget("id").subject(expected).build().subject).toEqual(
       expected,
     );
   });
@@ -31,6 +31,14 @@ describe("Collection Filter", () => {
     ).toEqual(expected);
   });
 
+  it.each(["in", "notIn"] as const)(
+    "%s replaces the membership list",
+    (method) => {
+      const builder = createTestTarget().value(3);
+      expect(builder[method]([1, 2]).build().values).toEqual([1, 2]);
+    },
+  );
+
   it("sets the operator to in.", () => {
     expect(createTestTarget().in().build().operator).toEqual(
       ZOperatorCollection.In,
@@ -38,7 +46,7 @@ describe("Collection Filter", () => {
   });
 
   it("sets the operator to not in.", () => {
-    expect(createTestTarget().notIn().build().operator).toEqual(
+    expect(createTestTarget().notIn([1, 2, 3, 4]).build().operator).toEqual(
       ZOperatorCollection.NotIn,
     );
   });

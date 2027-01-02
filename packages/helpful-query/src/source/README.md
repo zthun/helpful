@@ -56,3 +56,27 @@ const request = new ZDataRequestBuilder()
 await source.count(request); // 1
 await source.retrieve(request); // [{ name: "Ada" }]
 ```
+
+## Match All or No Items
+
+With the default [filter matcher](../filter/README.md), `true()` keeps every
+search match and `false()` removes every match. `count()` returns the total
+before pagination, while `retrieve()` returns only the requested page.
+
+```ts
+import { ZDataRequestBuilder, ZDataSourceStatic } from "@zthun/helpful-query";
+
+const source = new ZDataSourceStatic(["Ada", "Grace"]);
+const request = new ZDataRequestBuilder().size(1);
+const all = request.filter("true()").build();
+const none = request.filter("false()").build();
+
+await source.count(all); // 2
+await source.retrieve(all); // ["Ada"]
+await source.count(none); // 0
+await source.retrieve(none); // []
+```
+
+Use the parentheses. The request builder treats an invalid expression such as
+`"false"` as an absent filter. To report syntax errors to a caller, parse the
+string with `ZFilterDeserialize.deserialize()` before building the request.

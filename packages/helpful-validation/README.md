@@ -1,14 +1,14 @@
 # Helpful Validation
 
-A basic package that extends
-[class-validator](https://www.npmjs.com/package/class-validator) with additional
-checks that are not supported natively.
+Extend [class-validator](https://www.npmjs.com/package/class-validator) with
+decorators that compare fields, reject whitespace-only strings, and limit the
+length of a data URI's payload.
 
 ## Installation
 
 ```sh
-npm install @zthun/helpful-validation class-validator@0
-yarn add @zthun/helpful-validation class-validator@0
+npm install @zthun/helpful-validation class-validator@~0.15.1
+yarn add @zthun/helpful-validation class-validator@~0.15.1
 ```
 
 Enable `experimentalDecorators` in TypeScript. Use `class-validator` to run
