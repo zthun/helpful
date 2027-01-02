@@ -14,12 +14,13 @@ import type { IZFilterSubject } from "./filter-subject.mjs";
 import { isUnaryFilter, ZUnaryComparators } from "./filter-unary.mjs";
 
 /**
- * Represents a data match object that applies a filter.
+ * Tests data items against filter expressions.
  *
- * This implementation of a data match will search against fields on the given target
- * object where the filter subject matches a property on said object.
+ * Field tests resolve paths such as `person.id`. Constants return their result
+ * without reading the item. Logical groups require every clause to match for
+ * `and` and at least one clause to match for `or`.
  *
- * @param TData -
+ * @typeParam TData -
  *        The type of data being filtered.
  */
 export class ZDataFilterFields<TData> implements IZDataMatch<TData, IZFilter> {

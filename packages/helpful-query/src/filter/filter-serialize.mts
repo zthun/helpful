@@ -13,12 +13,16 @@ import { isUnaryFilter } from "./filter-unary.mjs";
 export class ZFilterSerialize implements IZSerialize<IZFilter> {
   /**
    * Serializes a filter as an operator expression, including nested clauses.
+   * Constants become `true()` or `false()` without a subject or value.
    *
    * @param candidate -
    *        The filter to serialize.
    *
    * @returns
    *        The expression, or undefined for a nullish or unrecognized filter.
+   *
+   * @throws
+   *        A `TypeError` if JSON encoding fails, for example on a circular value.
    */
   public serialize(candidate: IZFilter | null | undefined): string | undefined {
     if (isConstantFilter(candidate)) {

@@ -69,7 +69,7 @@ export class ZFilterBinaryBuilder {
    * Initializes a new instance of this object.
    *
    * @param subject -
-   *        Starting subject. Can be changed later.
+   *        The initial field path. Defaults to an empty string to compare the entire item.
    */
   public constructor(subject = "") {
     this._filter = {
@@ -248,11 +248,13 @@ export const ZOperatorsBinary = values(ZOperatorBinary);
 const _ZOperatorsBinaryLookup = keyBy(ZOperatorsBinary);
 
 /**
- * Gets whether a candidate string represents a binary operator.
+ * Checks for a binary comparison operator.
+ *
+ * @param candidate -
+ *        The operator name to check, without parentheses.
  *
  * @returns
- *        Type guard true if candidate is a binary operator, false
- *        otherwise.
+ *        Whether the name belongs to {@link ZOperatorBinary}.
  */
 export function isBinaryOperator(
   candidate: string | null | undefined,

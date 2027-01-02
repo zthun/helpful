@@ -144,11 +144,13 @@ export const ZOperatorsLogic = values(ZOperatorLogic);
 const _ZOperatorsLogicLookup = keyBy(ZOperatorsLogic);
 
 /**
- * Gets whether a candidate string represents a logic operator.
+ * Checks for a logical operator.
+ *
+ * @param candidate -
+ *        The operator name to check, without parentheses.
  *
  * @returns
- *        Type guard true if candidate is a logic operator, false
- *        otherwise.
+ *        Whether the name belongs to {@link ZOperatorLogic}.
  */
 export function isLogicOperator(
   candidate: string | null | undefined,

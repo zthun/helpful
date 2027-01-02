@@ -41,7 +41,7 @@ export class ZFilterCollectionBuilder {
    * Initializes a new instance of this object.
    *
    * @param subject -
-   *        The initial subject value.  Can be changed later.
+   *        The initial field path. Defaults to an empty string to test the entire item.
    */
   public constructor(subject = "") {
     this._filter = {
@@ -173,11 +173,13 @@ export const ZOperatorsCollection = values(ZOperatorCollection);
 const _ZOperatorsCollectionLookup = keyBy(ZOperatorsCollection);
 
 /**
- * Gets whether a candidate string represents a collection operator.
+ * Checks for a collection membership operator.
+ *
+ * @param candidate -
+ *        The operator name to check, without parentheses.
  *
  * @returns
- *        Type guard true if candidate is a collection operator, false
- *        otherwise.
+ *        Whether the name belongs to {@link ZOperatorCollection}.
  */
 export function isCollectionOperator(
   candidate: string | null | undefined,

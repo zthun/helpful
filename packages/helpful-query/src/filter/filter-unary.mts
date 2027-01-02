@@ -36,7 +36,7 @@ export class ZFilterUnaryBuilder {
    * Initializes a new instance of this object.
    *
    * @param subject -
-   *        The initial subject.  Can be changed later.
+   *        The initial field path. Defaults to an empty string to test the entire item.
    */
   public constructor(subject = "") {
     this._filter = {
@@ -123,11 +123,13 @@ export const ZOperatorsUnary = values(ZOperatorUnary);
 const _ZOperatorsUnaryLookup = keyBy(ZOperatorsUnary);
 
 /**
- * Gets whether a candidate string represents a unary operator.
+ * Checks for a unary operator.
+ *
+ * @param candidate -
+ *        The operator name to check, without parentheses.
  *
  * @returns
- *        Type guard true if candidate is a unary operator, false
- *        otherwise.
+ *        Whether the name belongs to {@link ZOperatorUnary}.
  */
 export function isUnaryOperator(
   candidate: string | null | undefined,

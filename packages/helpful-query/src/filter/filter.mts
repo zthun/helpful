@@ -16,7 +16,7 @@ import type { IZFilterUnary, ZOperatorUnary } from "./filter-unary.mjs";
 import { ZOperatorsUnary } from "./filter-unary.mjs";
 
 /**
- * Represents one of the filter types.
+ * A field comparison, collection test, constant, or logical group of filters.
  */
 export type IZFilter =
   | IZFilterBinary
@@ -26,7 +26,7 @@ export type IZFilter =
   | IZFilterUnary;
 
 /**
- * Represents one of the operator types.
+ * An operator name accepted by the filter expression parser.
  */
 export type ZOperatorFilter =
   | ZOperatorBinary
