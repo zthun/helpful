@@ -14,6 +14,10 @@ import {
   isCollectionOperator,
   ZFilterCollectionBuilder,
 } from "./filter-collection.mjs";
+import {
+  isConstantOperator,
+  ZFilterConstantBuilder,
+} from "./filter-constant.mjs";
 import type { IZFilterLogic, ZOperatorLogic } from "./filter-logic.mjs";
 import { isLogicOperator, ZFilterLogicBuilder } from "./filter-logic.mjs";
 import type { IZFilterUnary, ZOperatorUnary } from "./filter-unary.mjs";
@@ -155,6 +159,17 @@ export class ZFilterDeserialize implements IZDeserialize<IZFilter> {
 
   private _parseFilter(candidate: string): [IZFilter, string] {
     const [operator, rest] = peel(trim(candidate), ZOperatorsFilter);
+
+    if (isConstantOperator(operator)) {
+      const [args, remaining] = this._peelBetweenParens(rest);
+      if (trim(args)) {
+        throw new Error(`Expected no arguments for ${operator} filter.`);
+      }
+      return [
+        new ZFilterConstantBuilder().operator(operator).build(),
+        remaining,
+      ];
+    }
 
     if (isUnaryOperator(operator)) {
       return this._parseUnaryFilter(operator, rest);

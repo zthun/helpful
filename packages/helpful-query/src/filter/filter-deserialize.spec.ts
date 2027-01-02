@@ -11,6 +11,7 @@ import {
   isCollectionFilter,
   ZOperatorCollection,
 } from "./filter-collection.mjs";
+import { ZFilterConstantBuilder } from "./filter-constant.mjs";
 import { ZFilterDeserialize } from "./filter-deserialize.mjs";
 import type { IZFilterLogic } from "./filter-logic.mjs";
 import {
@@ -46,9 +47,8 @@ describe("ZFilterDeserialize", () => {
     const target = createTestTarget();
     // Act.
     const f = target.deserialize(filter);
-    const actual = f.operator;
     // Assert.
-    expect(actual).toEqual(expected);
+    expect(f.operator).toEqual(expected);
   };
 
   const assertParsesFilterSubject = (expected: string, filter: string) => {
@@ -72,6 +72,32 @@ describe("ZFilterDeserialize", () => {
 
   it("should throw an error if the operator cannot be discovered", () => {
     assertThrowsError("wut()");
+  });
+
+  describe("Constant", () => {
+    it.each([true, false])("should parse %s()", (value) => {
+      expect(createTestTarget().deserialize(`${value}()`)).toEqual(
+        new ZFilterConstantBuilder(value).build(),
+      );
+    });
+
+    it("should parse a constant followed by another clause", () => {
+      const expected = new ZFilterLogicBuilder()
+        .and()
+        .clause(new ZFilterConstantBuilder().true().build())
+        .clause(new ZFilterUnaryBuilder("subject").isNull().build())
+        .build();
+      expect(
+        createTestTarget().deserialize("and(true(), null(subject))"),
+      ).toEqual(expected);
+    });
+
+    it.each(["true", "false(subject)", "true(,)"])(
+      "should reject %s",
+      (filter) => {
+        expect(() => createTestTarget().deserialize(filter)).toThrow();
+      },
+    );
   });
 
   describe("Binary", () => {
