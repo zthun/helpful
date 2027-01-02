@@ -6,6 +6,7 @@ import {
   ZFilterCollectionBuilder,
   ZOperatorCollection,
 } from "./filter-collection.mjs";
+import { ZFilterConstantBuilder } from "./filter-constant.mjs";
 import { ZFilterLogicBuilder, ZOperatorLogic } from "./filter-logic.mjs";
 import { ZFilterSerialize } from "./filter-serialize.mjs";
 import { ZFilterUnaryBuilder, ZOperatorUnary } from "./filter-unary.mjs";
@@ -31,6 +32,23 @@ describe("ZFilterSerialize", () => {
 
   it("should serialize to undefined for null", () => {
     assertSerializes(undefined, null);
+  });
+
+  describe("Constant", () => {
+    it("should serialize operators without arguments", () => {
+      assertSerializes("true()", new ZFilterConstantBuilder(true).build());
+      assertSerializes("false()", new ZFilterConstantBuilder(false).build());
+    });
+
+    it("should serialize constants in logical clauses", () => {
+      const filter = new ZFilterLogicBuilder()
+        .or()
+        .clause(new ZFilterConstantBuilder(false).build())
+        .clause(new ZFilterUnaryBuilder("subject").isNull().build())
+        .build();
+
+      assertSerializes("or(false(), null(subject))", filter);
+    });
   });
 
   describe("Binary", () => {
