@@ -110,7 +110,7 @@ export class ZFilterCollectionBuilder {
 
   private _relationToValue(relationship: ZOperatorCollection, value?: any[]) {
     const next = this.operator(relationship);
-    return value === undefined ? next : next.value(value);
+    return value === undefined ? next : next.values(value);
   }
 
   /**

@@ -694,11 +694,7 @@ describe("ZDataSourceStatic", () => {
         it("should match data when the value is in the specific set of data [path]", async () => {
           await assertMatchesData(
             [data[10], data[11], data[12]],
-            new ZFilterCollectionBuilder()
-              .subject("person.id")
-              .in()
-              .values([10, 11, 12])
-              .build(),
+            new ZFilterCollectionBuilder("person.id").in([10, 11, 12]).build(),
           );
         });
 
@@ -721,11 +717,7 @@ describe("ZDataSourceStatic", () => {
           const exclude = ranges.filter((i) => i < 95);
           await assertMatchesData(
             [data[95], data[96], data[97], data[98], data[99]],
-            new ZFilterCollectionBuilder()
-              .subject("person.id")
-              .notIn()
-              .values(exclude)
-              .build(),
+            new ZFilterCollectionBuilder("person.id").notIn(exclude).build(),
           );
         });
 

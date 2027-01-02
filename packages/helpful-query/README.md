@@ -70,7 +70,7 @@ import {
 
 function selectedNames(names: string[]) {
   const filter = names.length
-    ? new ZFilterCollectionBuilder("name").in().values(names).build()
+    ? new ZFilterCollectionBuilder("name").in(names).build()
     : "false()";
   return new ZDataRequestBuilder().filter(filter).build();
 }

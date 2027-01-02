@@ -31,6 +31,14 @@ describe("Collection Filter", () => {
     ).toEqual(expected);
   });
 
+  it.each(["in", "notIn"] as const)(
+    "%s replaces the membership list",
+    (method) => {
+      const builder = createTestTarget().value(3);
+      expect(builder[method]([1, 2]).build().values).toEqual([1, 2]);
+    },
+  );
+
   it("sets the operator to in.", () => {
     expect(createTestTarget().in().build().operator).toEqual(
       ZOperatorCollection.In,
