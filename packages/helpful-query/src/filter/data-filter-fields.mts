@@ -7,6 +7,7 @@ import {
   isCollectionFilter,
   ZCollectionComparators,
 } from "./filter-collection.mjs";
+import { isConstantFilter, ZOperatorConstant } from "./filter-constant.mjs";
 import type { IZFilterLogic } from "./filter-logic.mjs";
 import { isLogicFilter, ZOperatorLogic } from "./filter-logic.mjs";
 import type { IZFilterSubject } from "./filter-subject.mjs";
@@ -53,6 +54,10 @@ export class ZDataFilterFields<TData> implements IZDataMatch<TData, IZFilter> {
    *        Whether the data satisfies the filter.
    */
   public match(data: TData, filter: IZFilter): boolean {
+    if (isConstantFilter(filter)) {
+      return filter.operator === ZOperatorConstant.True;
+    }
+
     if (isLogicFilter(filter)) {
       return this._matchLogicFilter(data, filter);
     }
