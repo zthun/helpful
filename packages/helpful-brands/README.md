@@ -38,3 +38,16 @@ const x = ZBrandKnown.x();
 const instagram = ZBrandKnown.instagram();
 const brands = ZBrandKnown.all(); // New array of brand records
 ```
+
+For a search or pagination demo, use the built-in data source. It searches
+brand names and owners without regard to case and delays each response by
+250 ms so you can exercise loading states.
+
+```ts
+import { ZBrandDataSourceFactory } from "@zthun/helpful-brands";
+
+const source = ZBrandDataSourceFactory.create();
+const request = { search: "meta", page: 1, size: 5 };
+const total = await source.count(request);
+const firstPage = await source.retrieve(request);
+```

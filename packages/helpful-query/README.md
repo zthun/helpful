@@ -56,3 +56,26 @@ const request = new ZDataRequestBuilder()
 await source.count(request); // 2
 await source.retrieve(request); // [{ name: "Ada" }]
 ```
+
+## Choosing a Filter
+
+Pass a filter object or an expression string to `ZDataRequestBuilder.filter()`.
+For example, to distinguish an empty selection from an unrestricted list:
+
+```ts
+import {
+  ZDataRequestBuilder,
+  ZFilterCollectionBuilder,
+} from "@zthun/helpful-query";
+
+function selectedNames(names: string[]) {
+  const filter = names.length
+    ? new ZFilterCollectionBuilder("name").in().values(names).build()
+    : "false()";
+  return new ZDataRequestBuilder().filter(filter).build();
+}
+```
+
+`false()` returns no matches. Use `true()` instead if an empty selection
+should show all search results. See [Filter](./src/filter/README.md) for
+logical groups, expression syntax, and examples of both forms.
