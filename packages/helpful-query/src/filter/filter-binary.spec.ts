@@ -9,7 +9,7 @@ describe("Binary Filter", () => {
 
   it("sets the subject.", () => {
     const expected = "field";
-    expect(createTestTarget().subject(expected).build().subject).toEqual(
+    expect(createTestTarget("id").subject(expected).build().subject).toEqual(
       expected,
     );
   });
@@ -20,7 +20,7 @@ describe("Binary Filter", () => {
   });
 
   it("sets the operator to equal.", () => {
-    expect(createTestTarget("id").equal(100).build().operator).toEqual(
+    expect(createTestTarget().equal(100).build().operator).toEqual(
       ZOperatorBinary.Equal,
     );
   });

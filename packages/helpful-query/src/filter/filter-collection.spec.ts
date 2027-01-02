@@ -12,7 +12,7 @@ describe("Collection Filter", () => {
 
   it("sets the field.", () => {
     const expected = "field";
-    expect(createTestTarget().subject(expected).build().subject).toEqual(
+    expect(createTestTarget("id").subject(expected).build().subject).toEqual(
       expected,
     );
   });
@@ -32,7 +32,7 @@ describe("Collection Filter", () => {
   });
 
   it("sets the operator to in.", () => {
-    expect(createTestTarget("id").in().build().operator).toEqual(
+    expect(createTestTarget().in().build().operator).toEqual(
       ZOperatorCollection.In,
     );
   });
