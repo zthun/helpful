@@ -3,6 +3,23 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [11.4.0](https://github.com/zthun/helpful/compare/v11.3.4...v11.4.0) (2027-01-02)
+
+### Bug Fixes
+
+- store collection filter shorthand values as a flat membership list ([0297d96](https://github.com/zthun/helpful/commit/0297d96e961cc8c500b06483ae9e908891782611))
+
+### Features
+
+- collection can now set the initial subject in the constructor ([d48dedb](https://github.com/zthun/helpful/commit/d48dedb24d7cf861eda6b47ade9f9eb2076098ca))
+- filter constant describes an constant expression ([cd7f2d4](https://github.com/zthun/helpful/commit/cd7f2d4ebee22f70a1e7f57d6a164478060c05b6))
+- filter constant is now a supported filter type ([3d84ff1](https://github.com/zthun/helpful/commit/3d84ff13ca26ce0dee9c4268737b84acf74c2da2))
+- filter deserialize now deserializes constant filters ([9549fa5](https://github.com/zthun/helpful/commit/9549fa55bbc52b4fea67337e989921ac3bdec7ef))
+- filter serialize now serializes constant filters ([c6e0d23](https://github.com/zthun/helpful/commit/c6e0d2325acc9b6e7994bcb8ac3e3a154613be76))
+- static data source now supports constant filters ([b31cccd](https://github.com/zthun/helpful/commit/b31cccd30780ab280143f3d6e5f8d49fbd7eeee0))
+- unary can now set the initial subject ([a835add](https://github.com/zthun/helpful/commit/a835addb7222d687f2d700233b9c38d3750520e3))
+- you can now set the subject in the constructor for a binary filter ([21dd9a7](https://github.com/zthun/helpful/commit/21dd9a7dc49a6b20a12543b13da952a6d64cef2b))
+
 ## [11.3.4](https://github.com/zthun/helpful/compare/v11.3.3...v11.3.4) (2026-12-27)
 
 ### Bug Fixes

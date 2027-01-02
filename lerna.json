@@ -1,7 +1,7 @@
 {
   "npmClient": "yarn",
   "stream": true,
-  "version": "11.3.4",
+  "version": "11.4.0",
   "command": {
     "publish": {
       "message": "build(release): publish [skip ci]",
