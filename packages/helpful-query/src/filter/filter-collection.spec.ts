@@ -6,8 +6,8 @@ import {
 } from "./filter-collection.mjs";
 
 describe("Collection Filter", () => {
-  function createTestTarget() {
-    return new ZFilterCollectionBuilder();
+  function createTestTarget(initialSubject?: string) {
+    return new ZFilterCollectionBuilder(initialSubject);
   }
 
   it("sets the field.", () => {
@@ -32,13 +32,13 @@ describe("Collection Filter", () => {
   });
 
   it("sets the operator to in.", () => {
-    expect(createTestTarget().in().build().operator).toEqual(
+    expect(createTestTarget("id").in().build().operator).toEqual(
       ZOperatorCollection.In,
     );
   });
 
   it("sets the operator to not in.", () => {
-    expect(createTestTarget().notIn().build().operator).toEqual(
+    expect(createTestTarget().notIn([1, 2, 3, 4]).build().operator).toEqual(
       ZOperatorCollection.NotIn,
     );
   });

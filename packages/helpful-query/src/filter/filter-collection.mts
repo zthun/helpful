@@ -39,10 +39,13 @@ export class ZFilterCollectionBuilder {
 
   /**
    * Initializes a new instance of this object.
+   *
+   * @param subject -
+   *        The initial subject value.  Can be changed later.
    */
-  public constructor() {
+  public constructor(subject = "") {
     this._filter = {
-      subject: "",
+      subject,
       operator: ZOperatorCollection.In,
       values: [],
       __type__: ZFilterCollectionBuilder.Type,
@@ -105,13 +108,18 @@ export class ZFilterCollectionBuilder {
     return this;
   }
 
+  private _relationToValue(relationship: ZOperatorCollection, value?: any[]) {
+    const next = this.operator(relationship);
+    return value === undefined ? next : next.value(value);
+  }
+
   /**
    * Constructs an in filter.
    *
    * @returns
    *        This object.
    */
-  public in = this.operator.bind(this, ZOperatorCollection.In);
+  public in = this._relationToValue.bind(this, ZOperatorCollection.In);
 
   /**
    * Constructs a not in filter.
@@ -119,7 +127,7 @@ export class ZFilterCollectionBuilder {
    * @returns
    *        This object.
    */
-  public notIn = this.operator.bind(this, ZOperatorCollection.NotIn);
+  public notIn = this._relationToValue.bind(this, ZOperatorCollection.NotIn);
 
   /**
    * Returns a copy of the constructed filter.
