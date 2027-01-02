@@ -22,9 +22,10 @@ and external updates can evaluate them separately.
 
 ```ts
 import { createElement } from "react";
+import type { ZAmbassadorSetCurrent } from "@zthun/helpful-react";
 import { useAmbassadorState } from "@zthun/helpful-react";
 
-type Props = { value?: string; onChange?: (value: string) => void };
+type Props = { value?: string; onChange?: ZAmbassadorSetCurrent<string> };
 export function NameInput({ value, onChange }: Props) {
   const [name, setName] = useAmbassadorState(value, onChange, "");
   return createElement("input", {

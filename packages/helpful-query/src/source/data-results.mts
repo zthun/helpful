@@ -63,8 +63,8 @@ export function filter<T, F>(
  *
  * @param data -
  *        The data to sort.
- * @param sort -
- *        The sort criteria.
+ * @param sorts -
+ *        Sort criteria in priority order. Later criteria break ties.
  *
  * @returns
  *        The data sorted to the sort criteria.

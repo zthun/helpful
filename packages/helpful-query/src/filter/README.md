@@ -4,11 +4,48 @@
 
 Build, evaluate, serialize, and parse filters for object fields or whole values.
 
+Pass a field path to the binary, collection, or unary builder's constructor.
+Use `.subject(path)` to change it later. For in-memory comparisons, omit the
+path to test the item itself. When exchanging expressions as text, use a named
+field because the parser discards empty arguments.
+
+## Constant Filters
+
+`true()` matches every item and `false()` matches none. Both take zero arguments.
+The parentheses distinguish a filter from a JSON boolean such as the value in
+`eq(active, true)`.
+
+Use `true()` in an `and` group or `false()` in an `or` group to leave the
+other clauses' result unchanged:
+
+```ts
+import {
+  ZFilterConstantBuilder,
+  ZFilterLogicBuilder,
+  ZFilterSerialize,
+  ZFilterUnaryBuilder,
+} from "@zthun/helpful-query";
+
+const filter = new ZFilterLogicBuilder()
+  .and()
+  .clause(new ZFilterConstantBuilder().true().build())
+  .clause(new ZFilterUnaryBuilder("subject").isNull().build())
+  .build();
+
+new ZFilterSerialize().serialize(filter); // "and(true(), null(subject))"
+```
+
 ## Exports
 
 | Export                                                 | Kind       | Description                                                                                                                                                                                                                                       |
 | ------------------------------------------------------ | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`IZFilter`](./filter.mts)                             | Type alias | Union of binary, collection, logic, and unary filter shapes.                                                                                                                                                                                      |
+| [`IZFilter`](./filter.mts)                             | Type alias | Union of binary, collection, constant, logic, and unary filters.                                                                                                                                                                                  |
+| [`IZFilterConstant`](./filter-constant.mts)            | Type alias | An operator-only filter with the `constant` type tag.                                                                                                                                                                                             |
+| [`ZOperatorConstant`](./filter-constant.mts)           | Enum       | `True` matches every item and `False` matches none.                                                                                                                                                                                               |
+| [`ZOperatorsConstant`](./filter-constant.mts)          | Constant   | The operator names `true` and `false`.                                                                                                                                                                                                            |
+| [`ZFilterConstantBuilder`](./filter-constant.mts)      | Class      | Defaults to `true`. Pass a boolean to the constructor or select `true()`, `false()`, or `operator()` before calling `build()`.                                                                                                                    |
+| [`isConstantFilter`](./filter-constant.mts)            | Function   | Narrows a filter by its `constant` type tag.                                                                                                                                                                                                      |
+| [`isConstantOperator`](./filter-constant.mts)          | Function   | Recognizes `true` and `false` without parentheses.                                                                                                                                                                                                |
 | [`IZFilterMetadata`](./filter-subject.mts)             | Interface  | Base interface containing the `__type__` discriminator.                                                                                                                                                                                           |
 | [`IZFilterOperator<TOperator>`](./filter-subject.mts)  | Interface  | Extends filter metadata with an `operator`.                                                                                                                                                                                                       |
 | [`IZFilterSubject<TOperator>`](./filter-subject.mts)   | Interface  | Extends the operator interface with a string `subject` field path.                                                                                                                                                                                |
@@ -45,7 +82,9 @@ Build, evaluate, serialize, and parse filters for object fields or whole values.
 | [`ZFilterSerialize`](./filter-serialize.mts)           | Class      | `serialize(filter)` outputs operator expressions such as `eq(name, "Ada")`; null, undefined, or unrecognized filter types return undefined.                                                                                                       |
 | [`ZFilterDeserialize`](./filter-deserialize.mts)       | Class      | `deserialize(text)` parses an operator expression into a filter and throws on syntax errors or trailing text.                                                                                                                                     |
 
-Expressions use `operator(subject, value)` for binary filters,
+## Expression Syntax
+
+Expressions use `true()` or `false()` for constants, `operator(subject, value)` for binary filters,
 `operator(subject, value1, value2)` for collection filters, `operator(subject)`
 for unary filters, and `and(filter1, filter2)` or `or(filter1, filter2)` for
 logic. Binary and collection values are parsed as JSON.
@@ -66,13 +105,8 @@ import {
   ZFilterSerialize,
 } from "@zthun/helpful-query";
 
-const name = new ZFilterBinaryBuilder()
-  .subject("name")
-  .equal()
-  .value("Ada")
-  .build();
-const age = new ZFilterBinaryBuilder()
-  .subject("age")
+const name = new ZFilterBinaryBuilder("name").equal().value("Ada").build();
+const age = new ZFilterBinaryBuilder("age")
   .greaterThanEqualTo()
   .value(18)
   .build();
