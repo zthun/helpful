@@ -21,11 +21,11 @@ guides.
 
 Start with the [brand fixtures](./packages/helpful-brands/src/brand/README.md)
 to try a search without setting up a server. Use a
-[data request](./packages/helpful-query/src/source/README.md) to specify
-the search text, [filter](./packages/helpful-query/src/filter/README.md),
-sort order, and page. In React,
-[`usePageViewState`](./packages/helpful-react/src/view-state/README.md)
-loads the page and total count independently.
+[data request](./packages/helpful-query/src/source/README.md) to specify the
+search text, [filter](./packages/helpful-query/src/filter/README.md), sort
+order, and page. In React,
+[`usePageViewState`](./packages/helpful-react/src/view-state/README.md) loads
+the page and total count independently.
 
 When the backend is ready, implement `IZDataSource<T>` with `count` and
 `retrieve` to replace the fixture source while keeping the same request format.

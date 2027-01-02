@@ -77,6 +77,6 @@ await source.count(none); // 0
 await source.retrieve(none); // []
 ```
 
-Use the parentheses. The request builder treats an invalid expression such
-as `"false"` as an absent filter. To report syntax errors to a caller, parse
-the string with `ZFilterDeserialize.deserialize()` before building the request.
+Use the parentheses. The request builder treats an invalid expression such as
+`"false"` as an absent filter. To report syntax errors to a caller, parse the
+string with `ZFilterDeserialize.deserialize()` before building the request.

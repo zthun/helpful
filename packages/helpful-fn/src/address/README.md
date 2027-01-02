@@ -36,9 +36,9 @@ updated.postal; // undefined
 address.postal; // "02108"
 ```
 
-Postal codes are strings, which preserves leading zeros,
-letters, and separators. The builder stores values as supplied. Use
-`ZCountryCode.Unknown` to explicitly represent an unknown country.
+Postal codes are strings, which preserves leading zeros, letters, and
+separators. The builder stores values as supplied. Use `ZCountryCode.Unknown` to
+explicitly represent an unknown country.
 
 `copy(address)` replaces the builder's contents with a copy. Each `build()`
 returns an independent snapshot. `holmes()` fills in a sample address for tests

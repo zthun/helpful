@@ -1,8 +1,8 @@
 # Helpful React
 
-Manage editable state, load paged data, and handle browser interactions in
-React components. The [view-state hooks](./src/view-state/README.md) work
-with data sources from [Helpful Query](../helpful-query/README.md).
+Manage editable state, load paged data, and handle browser interactions in React
+components. The [view-state hooks](./src/view-state/README.md) work with data
+sources from [Helpful Query](../helpful-query/README.md).
 
 ## Installation
 
@@ -11,8 +11,8 @@ npm install @zthun/helpful-react
 yarn add @zthun/helpful-react
 ```
 
-Requires `react` and `react-dom` matching `^19.2.8`. The optional `rxjs`
-peer range is `^7.8.1`. The file picker uses browser DOM APIs.
+Requires `react` and `react-dom` matching `^19.2.8`. The optional `rxjs` peer
+range is `^7.8.1`. The file picker uses browser DOM APIs.
 
 ## Features
 

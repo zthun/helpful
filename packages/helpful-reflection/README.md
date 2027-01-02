@@ -1,8 +1,8 @@
 # Helpful Reflection
 
-Use `@ZTag` to mark classes, methods, or properties with a name and
-`isTagged` to check for that name at runtime. The lookup also finds tags
-inherited from a base class.
+Use `@ZTag` to mark classes, methods, or properties with a name and `isTagged`
+to check for that name at runtime. The lookup also finds tags inherited from a
+base class.
 
 ## Installation
 

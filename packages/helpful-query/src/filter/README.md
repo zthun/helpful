@@ -4,19 +4,19 @@
 
 Build, evaluate, serialize, and parse filters for object fields or whole values.
 
-Pass a field path to the binary, collection, or unary builder's constructor.
-Use `.subject(path)` to change it later. For in-memory comparisons, omit the
-path to test the item itself. When exchanging expressions as text, use a named
-field because the parser discards empty arguments.
+Pass a field path to the binary, collection, or unary builder's constructor. Use
+`.subject(path)` to change it later. For in-memory comparisons, omit the path to
+test the item itself. When exchanging expressions as text, use a named field
+because the parser discards empty arguments.
 
 ## Constant Filters
 
-`true()` matches every item and `false()` matches none. Both take zero arguments.
-The parentheses distinguish a filter from a JSON boolean such as the value in
-`eq(active, true)`.
+`true()` matches every item and `false()` matches none. Both take zero
+arguments. The parentheses distinguish a filter from a JSON boolean such as the
+value in `eq(active, true)`.
 
-Use `true()` in an `and` group or `false()` in an `or` group to leave the
-other clauses' result unchanged:
+Use `true()` in an `and` group or `false()` in an `or` group to leave the other
+clauses' result unchanged:
 
 ```ts
 import {
@@ -84,10 +84,11 @@ new ZFilterSerialize().serialize(filter); // "and(true(), null(subject))"
 
 ## Expression Syntax
 
-Expressions use `true()` or `false()` for constants, `operator(subject, value)` for binary filters,
-`operator(subject, value1, value2)` for collection filters, `operator(subject)`
-for unary filters, and `and(filter1, filter2)` or `or(filter1, filter2)` for
-logic. Binary and collection values are parsed as JSON.
+Expressions use `true()` or `false()` for constants, `operator(subject, value)`
+for binary filters, `operator(subject, value1, value2)` for collection filters,
+`operator(subject)` for unary filters, and `and(filter1, filter2)` or
+`or(filter1, filter2)` for logic. Binary and collection values are parsed as
+JSON.
 
 The parser splits binary and collection arguments on commas, so values
 containing commas, including JSON arrays and objects, are not generally safe to

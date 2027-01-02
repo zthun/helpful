@@ -76,6 +76,6 @@ function selectedNames(names: string[]) {
 }
 ```
 
-`false()` returns no matches. Use `true()` instead if an empty selection
-should show all search results. See [Filter](./src/filter/README.md) for
-logical groups, expression syntax, and examples of both forms.
+`false()` returns no matches. Use `true()` instead if an empty selection should
+show all search results. See [Filter](./src/filter/README.md) for logical
+groups, expression syntax, and examples of both forms.
